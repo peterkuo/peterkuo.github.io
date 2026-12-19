@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="google-site-verification" content="sS6SFQzbdphaP0U0rp6P0CCp102t5rl9diOV5Gc1uXQ">
+<meta name="msvalidate.01" content="CEA16284A77B128C1C9AF91350E87D35">
+<meta name="author" content="TaiOne">
+<meta name="description" content="Free browser tools and software from Taiwan. Open webApps for calculators, clocks, typing practice and more, or get BlinkView for Windows.">
+<meta name="theme-color" content="#f7f7f2">
+<link rel="canonical" href="https://peterkuo.github.io/">
+<link rel="sitemap" type="application/xml" href="https://peterkuo.github.io/sitemap-index.xml">
+<title>Tools &amp; software · webApps &amp; BlinkView</title>
+<style>
+*{box-sizing:border-box}
+html{background:#f7f7f2;color:#1d342f;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+body{max-width:1080px;margin:auto;padding:max(24px,env(safe-area-inset-top)) max(5vw,env(safe-area-inset-left)) max(18px,env(safe-area-inset-bottom))}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #147366;outline-offset:3px}
+header,.settings,footer,summary,.label{display:flex;align-items:center;gap:12px}
+header,footer,summary{justify-content:space-between}
+header,footer{color:#52665f;font-size:.87rem;flex-wrap:wrap}
+header a{font-weight:600;letter-spacing:.04em}
+select,button{color:inherit;cursor:pointer;font:inherit;background:#fff;border:1px solid #ccd7cd;border-radius:10px;padding:6px 12px;min-height:42px}
+select{max-width:42vw}
+button{min-width:42px;font-weight:bold}
+h1{font-size:clamp(1.85rem,4.5vw,3.25rem);line-height:1.2;letter-spacing:-.035em;font-weight:630;margin:clamp(20px,4vw,46px) 0 25px;text-wrap:balance}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{display:flex;flex-direction:column;justify-content:space-between;gap:16px;position:relative;border-radius:20px;padding:clamp(20px,3vw,32px);background:#dceae0;color:#174d40;min-height:196px}
+.photo{color:#2b465d;background:#e0e8f0}
+.card svg{width:100px;max-width:40%;height:56px}
+.arrow{position:absolute;inset-inline-end:24px;top:23px;font-size:1.7rem;line-height:1}
+.card strong{display:block;font-size:clamp(1.6rem,3vw,2.1rem);letter-spacing:-.025em;line-height:1.2;margin-bottom:4px}
+.card:hover,.tool:hover{box-shadow:inset 0 0 0 2px currentColor}
+details{margin:25px 0 8px}
+summary{cursor:pointer;list-style:none;min-height:50px;border-bottom:1px solid #d5dbd1;padding:4px 2px 12px;font-size:1.04rem;font-weight:620}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';font-size:1.4rem;font-weight:400}
+details[open] summary:after{content:'−'}
+small{font-size:.83rem;color:#586a61;font-weight:460;font-variant-numeric:tabular-nums}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:10px 0;gap:3px 16px}
+.tool{display:flex;justify-content:space-between;align-items:center;min-height:46px;padding:8px 9px;border-radius:7px;gap:8px;overflow-wrap:anywhere}
+.tool:after{content:'↗';color:#668375;font-size:.88rem}
+footer{border-top:1px solid #d5dbd1;padding-top:18px}
+footer a,dialog a{text-decoration:underline;text-underline-offset:4px}
+dialog{max-width:min(400px,88vw);background:#f7f7f2;border:none;border-radius:18px;padding:24px;color:inherit}
+dialog::backdrop{background:#14262065}
+dialog form{text-align:end}
+dialog a{display:block;padding:12px 0}
+@media(max-width:730px){nav{grid-template-columns:repeat(2,minmax(0,1fr))}main{gap:10px}.card{min-height:166px}.arrow{top:14px;inset-inline-end:14px}}
+@media(max-width:540px){main{grid-template-columns:minmax(0,1fr)}.card{flex-direction:row-reverse;justify-content:space-between;align-items:center;min-height:110px;padding:18px 20px;gap:8px}.card svg{width:24%;flex:none}.arrow{display:none}nav{gap:2px 5px}.tool{padding:8px 4px;font-size:.95rem}details{margin-top:18px}.settings{gap:6px}header{gap:4px}}
+@media(max-width:350px){nav{grid-template-columns:1fr}.card svg{display:none}}
+@media(min-width:1240px){body{padding-inline:55px}}
+</style>
+</head>
+<body>
+<header><a href="https://github.com/peterkuo" dir="ltr">peterkuo</a>
+<div class="settings"><small id="version" dir="ltr"></small><select id="lang" aria-label="Language" hidden></select><button id="help" aria-label="Help" hidden>?</button></div></header>
+<h1 id="title">Tools &amp; software</h1>
+<main>
+<a class="card" id="apps" href="https://peterkuo.github.io/webApps/">
+<svg viewBox="0 0 100 56" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+<rect x="9" y="3" width="38" height="49" rx="7" fill="#fbfbef" transform="rotate(-8 28 27)"/>
+<g transform="rotate(-8 28 27)"><path d="M17 13h21M17 23h9m-4.5-4.5v9M32 23h6M18 34l7 7m-7 0 7-7m7 1h5m-5 5h5"/></g>
+<circle cx="69" cy="31" r="21" fill="#91c2a4"/><path d="M69 18v13l10 5M64 4h10M69 5v5"/></svg>
+<span><strong dir="ltr">webApps</strong><span id="tools">Browser tools</span></span><span class="arrow" aria-hidden="true">↗</span>
+</a>
+<a class="card photo" id="blink" href="https://peterkuo.github.io/BlinkView/">
+<svg viewBox="0 0 100 56" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true">
+<rect x="16" y="6" width="61" height="44" rx="5" fill="#aac1d8" transform="rotate(-9 46 28)"/>
+<rect x="27" y="7" width="62" height="45" rx="5" fill="#fafaf5"/>
+<circle cx="72" cy="20" r="6" fill="#edbe68"/><path d="M34 45l14-22 12 14 7-7 14 15Z" fill="#87acae"/></svg>
+<span><strong dir="ltr">BlinkView</strong><span id="photos">Photo viewer for Windows</span></span><span class="arrow" aria-hidden="true">↗</span>
+</a>
+</main>
+<details open><summary><span class="label"><span id="list">__SECTION__</span><small>__TOTAL__</small></span></summary>
+<nav><!--TOOLS--></nav></details>
+<footer><span dir="ltr">© 2026 TaiOne · Taiwan</span><a href="https://github.com/peterkuo/peterkuo.github.io">GitHub ↗</a></footer>
+<dialog id="about"><form method="dialog"><button aria-label="OK">×</button></form><p id="note"></p><a id="save" href="#">Download offline HTML</a><small>TaiOne · Taiwan</small></dialog>
+<script>
+'use strict';
+const APP_VERSION='v001';
+document.getElementById('version').textContent=APP_VERSION;
+const translations=__TEXT__;
+const get=id=>document.getElementById(id);
+const picker=get('lang'), key='pagesHome.language';
+function match(tag){
+  const [base,...rest]=(tag||'').toLowerCase().replaceAll('_','-').split('-');
+  if(base==='zh')return rest.includes('hant')||(!rest.includes('hans')&&rest.some(s=>['mo','hk','tw'].includes(s)))?'zh-TW':'zh-CN';
+  return Object.hasOwn(translations,base)?base:'';
+}
+function show(choice){
+  const lang=choice||match(navigator.languages?.[0]||navigator.language)||'en';
+  const row=translations[lang];
+  document.documentElement.lang=lang;
+  document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  picker.options[0].text=row[1];
+  picker.value=choice;
+  picker.setAttribute('aria-label',row[2]);
+  get('help').setAttribute('aria-label',row[5]);
+  document.title=row[6]+' · webApps & BlinkView';
+  for(const [id,n] of Object.entries({save:4,title:6,tools:3,photos:8,list:document.querySelector('[data-kind="other"]')?9:7,note:10}))get(id).textContent=row[n];
+  get('apps').href='https://peterkuo.github.io/webApps/?lang='+lang;
+  get('blink').href='https://peterkuo.github.io/BlinkView/'+(lang==='zh-TW'?'zh-TW/':'');
+  document.querySelectorAll('.tool').forEach((a,i)=>{
+    a.textContent=row[11][i];
+    if(a.dataset.kind==='app'){const u=new URL(a.href);u.searchParams.set('lang',lang);a.href=u.href;}
+  });
+}
+function save(){
+  const copy=document.documentElement.cloneNode(true);
+  copy.querySelector('#lang').replaceChildren();
+  copy.querySelector('dialog').removeAttribute('open');
+  copy.querySelector('#beacon')?.remove();
+  const a=document.createElement('a');
+  a.download='projects.html';
+  a.href=URL.createObjectURL(new Blob(['<!doctype html>\n',copy.outerHTML],{type:'text/html;charset=utf-8'}));
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+picker.add(new Option('',''));
+for(const [id,row] of Object.entries(translations))picker.add(new Option(row[0],id));
+let language=match(new URLSearchParams(location.search).get('lang'));
+try{language ||= match(localStorage.getItem(key));}catch{}
+show(language);
+picker.hidden=get('help').hidden=false;
+picker.onchange=()=>{
+  try{if(picker.value)localStorage.setItem(key,picker.value);else localStorage.removeItem(key);}catch{}
+  show(picker.value);
+};
+get('help').onclick=()=>get('about').showModal();
+get('save').onclick=e=>{e.preventDefault();save();};
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();if(!e.repeat)save();}
+});
+</script>
+<script id="beacon">
+if(location.origin==='https://peterkuo.github.io' && ['/', '/index.html'].includes(location.pathname)
+    && navigator.onLine && window.top===window.self && !document.prerendering){
+  const hit=new Image();
+  hit.referrerPolicy='origin';
+  hit.src='https://taione.goatcounter.com/count?p=/&t=Projects&rnd='+Math.random().toString(36).slice(2);
+}
+</script>
+</body>
+</html>
