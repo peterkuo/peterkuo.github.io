@@ -5,6 +5,11 @@ on:
   schedule:
     - cron: '27 3 * * *'
   workflow_dispatch:
+    inputs:
+      directory_sha:
+        description: Confirmed webApps commit for an automatic first listing
+        required: false
+        type: string
 permissions:
   contents: read
 concurrency:
@@ -12,6 +17,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
+    outputs:
+      changed: ${{ steps.generate.outputs.changed }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -19,12 +27,17 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -m unittest -v
-      - run: python3 build.py
+      - id: generate
+        run: python3 build.py
+        env:
+          DIRECTORY_SHA: ${{ inputs.directory_sha }}
       - uses: actions/upload-pages-artifact@v4
+        if: steps.generate.outputs.changed == 'true'
         with:
           path: dist
   deploy:
     needs: build
+    if: needs.build.outputs.changed == 'true'
     permissions:
       pages: write
       id-token: write

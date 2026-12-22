@@ -1,7 +1,7 @@
 import json
 import unittest
 import xml.etree.ElementTree as ET
-from build import API, BASE, ROOT, NS, build, discover, inspect_site, read_map, xml
+from build import API, BASE, ROOT, NS, DIRECTORY_COMMIT, build, compare_live, discover, inspect_site, read_map, xml
 
 
 def project(name):
@@ -10,12 +10,16 @@ def project(name):
 
 def fixture():
     tools = '<a class="entry blue" href="'+ROOT+'webClock/"><strong data-text="app0">Clock</strong></a>'
+    tools += '<a class="entry blue" href="'+ROOT+'typing-test-zh/"><strong data-text="app1">Typing</strong></a>'
     words = {k:dict(name=k, auto='auto', language='language', directory='directory',
-                    download='download', help='help', app0='Clock') for k in json.loads((BASE/'text.json').read_text('utf-8'))}
-    pages = {'webClock','webApps','BlinkView','new.project','Missing','Excluded'}
+                    download='download', help='help', app0='Clock', app1='Typing') for k in json.loads((BASE/'text.json').read_text('utf-8'))}
+    pages = {'webClock','webApps','BlinkView','new.project','Missing','Excluded','typing-test-zh'}
     records = [project(n) for n in sorted(pages)] + [project('peterkuo.github.io'),
         dict(project('Internal'), private=True), dict(project('Source'), has_pages=False)]
     return {API+'1':json.dumps(records), ROOT+'webApps/': tools,
+            ROOT+'typing-test-zh/':'<title>Typing</title>',
+            ROOT+'webApps/sitemap.xml':xml([ROOT+'webApps/']),
+            ROOT+'BlinkView/sitemap.xml':xml([ROOT+'BlinkView/']),
             ROOT+'webApps/locales.js': 'const messages = '+json.dumps(words)+';',
             ROOT+'webClock/':'<title>Clock</title>',ROOT+'BlinkView/':'<title>BlinkView</title>',
             ROOT+'Excluded/':'<meta name="robots" content="noindex, follow">',
@@ -30,19 +34,56 @@ class Checks(unittest.TestCase):
     def test_new_site_and_exclusions(self):
         files = build(fixture().get)
         self.assertEqual(set(files),{'index.html','sitemap-index.xml','sitemap.xml','robots.txt'})
-        self.assertEqual(set(links(files['sitemap.xml'])),{ROOT,ROOT+'webApps/',ROOT+'BlinkView/',ROOT+'new.project/'})
-        self.assertEqual(set(links(files['sitemap-index.xml'])),{ROOT+'webClock/sitemap.xml',ROOT+'sitemap.xml'})
-        self.assertEqual(files['index.html'].count('data-kind="other">'),1)
-        self.assertIn(ROOT+'new.project/', files['index.html'])
+        self.assertEqual(set(links(files['sitemap.xml'])),{ROOT,ROOT+'typing-test-zh/'})
+        self.assertEqual(set(links(files['sitemap-index.xml'])),{ROOT+'webClock/sitemap.xml',ROOT+'sitemap.xml',ROOT+'webApps/sitemap.xml',ROOT+'BlinkView/sitemap.xml'})
+        self.assertNotIn(ROOT+'new.project/', files['index.html'])
         self.assertNotIn('__TOTAL__',files['index.html'])
 
     def test_switch_from_supplement_to_leaf(self):
         f = fixture()
-        url = ROOT+'new.project/'
+        url = ROOT+'typing-test-zh/'
         f[url+'sitemap.xml'] = xml([url,url+'?lang=zh-TW'])
         files = build(f.get)
         self.assertNotIn(url,links(files['sitemap.xml']))
         self.assertIn(url+'sitemap.xml',links(files['sitemap-index.xml']))
+
+    def test_approved_new_listing_and_no_change(self):
+        f = fixture()
+        previous = build(f.get)
+        live = {ROOT+('' if k=='index.html' else k):v for k,v in previous.items()}
+        self.assertFalse(compare_live(previous, live.get))
+        f[ROOT+'webApps/'] += '<a class="entry blue" href="'+ROOT+'fresh/"><strong data-text="app2">Fresh</strong></a>'
+        f[API+'1'] = json.dumps(json.loads(f[API+'1'])+[project('fresh')])
+        f[ROOT+'webApps/locales.js'] = f[ROOT+'webApps/locales.js'].replace('"app0":','"app2":"Fresh","app0":')
+        f[ROOT+'fresh/'] = '<title>Fresh</title>'
+        with self.assertRaises(ValueError):
+            build(f.get)
+        f[ROOT+'fresh/sitemap.xml'] = xml([ROOT+'fresh/'])
+        current = build(f.get)
+        self.assertTrue(compare_live(current,live.get))
+        live[ROOT+'sitemap-index.xml'] = current['sitemap-index.xml']
+        with self.assertRaises(ValueError):
+            compare_live(previous, live.get)
+
+    def test_reject_exclusion_missing_and_private(self):
+        for url, body in [('webClock/', '<meta name="robots" content="noindex">'),
+                          ('webClock/sitemap.xml', None),('webClock/sitemap.xml','<x/>'),
+                          ('webClock/sitemap.xml',xml([ROOT+'webClock/other']))]:
+            f=fixture()
+            f[ROOT+url]=body
+            with self.assertRaises(ValueError):
+                build(f.get)
+        f=fixture()
+        f[ROOT+'webApps/']=f[ROOT+'webApps/'].replace('webClock/', 'Internal/')
+        with self.assertRaises(ValueError):
+            build(f.get)
+
+    def test_dispatch_rechecks_commit(self):
+        f=fixture()
+        f[DIRECTORY_COMMIT]=json.dumps({'sha':'b'*40})
+        with self.assertRaises(ValueError):
+            build(f.get,'a'*40)
+        self.assertEqual(build(f.get,'b'*40),build(f.get))
 
     def test_private_external_wrong_case(self):
         for url in ['https://example.org/','https://peterkuo.github.io/WebClock/',ROOT+'webClock/%2e%2e/Else/']:
@@ -69,7 +110,7 @@ class Checks(unittest.TestCase):
         f=fixture()
         f[API+'2']=f[API+'1']
         f[API+'1']=json.dumps([project('extra'+str(i)) for i in range(100)])
-        self.assertEqual(len(discover(f.get)),106)
+        self.assertEqual(len(discover(f.get)),107)
 
     def test_outage(self):
         with self.assertRaises(ValueError):

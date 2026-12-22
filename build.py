@@ -9,6 +9,7 @@ from urllib.parse import urlsplit, unquote
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from xml.etree import ElementTree as ET
 import json
+import os
 import re
 import time
 
@@ -18,6 +19,8 @@ OWNER = 'peterkuo'
 NS = 'http://www.sitemaps.org/schemas/sitemap/0.9'
 API = f'https://api.github.com/users/{OWNER}/repos?type=owner&per_page=100&sort=full_name&page='
 FEATURED = ('webApps', 'BlinkView')
+SUPPLEMENT = {'typing-test-zh'}
+DIRECTORY_COMMIT = 'https://api.github.com/repos/peterkuo/webApps/commits/main'
 ET.register_namespace('', NS)
 
 
@@ -28,7 +31,7 @@ class NoRedirect(HTTPRedirectHandler):
 
 def read(url):
     # Never follow a project redirect or forward credentials to another origin.
-    if not (url.startswith(ROOT) or url.startswith(API)):
+    if not (url.startswith(ROOT) or url.startswith(API) or url == DIRECTORY_COMMIT):
         raise ValueError(url)
     req = Request(url, headers={'User-Agent': 'peterkuo-pages-sitemap/1'})
     for delay in [0, 1, 3]:
@@ -173,14 +176,24 @@ def xml(urls, is_index=False):
     return ET.tostring(root, encoding='utf-8', xml_declaration=True).decode() + '\n'
 
 
+def directory_entries(html):
+    entries = re.findall(r'<a class="entry [a-z]+" href="https://peterkuo\.github\.io/([A-Za-z0-9][\w-]*)/">(?:(?!</a>).)*?<strong data-text="(app\d+)">', html, re.S)
+    if (not entries or len(entries) != html.count('<a class="entry ')
+            or len({n.lower() for n, _ in entries}) != len(entries)
+            or any(n in FEATURED for n, _ in entries)
+            or set(k for _, k in entries) != {'app'+str(i) for i in range(len(entries))}):
+        raise ValueError('Incomplete directory markup')
+    total = re.search(r'id="total">(\d+)</output>', html)
+    if total and int(total[1]) != len(entries):
+        raise ValueError('Directory count mismatch')
+    return entries
+
+
 def render(sites, locale_src):
     by_name = {s.name: s for s in sites}
     if not all(n in by_name for n in FEATURED):
         raise ValueError('Featured page missing, keep previous deployment')
-    # Read only the public directory's markup and JSON literal. Never run downloaded JS.
-    entries = re.findall(r'<a class="entry[^"]*"\s+href="https://peterkuo\.github\.io/([\w.-]+)/"[^>]*>.*?<strong data-text="(app\d+)">', by_name['webApps'].home, re.S)
-    if not entries or set(k for _,k in entries) != {'app'+str(i) for i in range(len(entries))}:
-        raise ValueError('Incomplete directory markup')
+    entries = directory_entries(by_name['webApps'].home)
     messages = json.JSONDecoder().raw_decode(locale_src.split('const messages =',1)[1].lstrip())[0]
     text = json.loads((BASE/'text.json').read_text('utf-8'))
     if len(text) != 18:
@@ -193,7 +206,7 @@ def render(sites, locale_src):
         m = messages[lang]
         labels[lang] = [m['name'],m['auto'],m['language'],m['directory'],m['download'],m['help'],
                         *wording,[m[k] if k else name for name,k in links.items()]]
-        if len(wording)!=5 or any(not v for v in labels[lang][:-1]):
+        if len(wording)!=5 or any(not v for v in labels[lang][:-1]) or not all(labels[lang][-1]):
             raise ValueError(lang)
     tools = '\n'.join('<a class="tool" href="{}" data-kind="{}">{}</a>'.format(
         escape(by_name[name].url), 'app' if key else 'other', escape(title))
@@ -211,21 +224,65 @@ def render(sites, locale_src):
             'robots.txt':'Sitemap: '+ROOT+'sitemap-index.xml\n'}
 
 
-def build(fetch=read):
-    names = discover(fetch)
+def build(fetch=read, directory_sha=''):
+    if directory_sha and (not re.fullmatch('[a-f0-9]{40}', directory_sha)
+                          or json.loads(fetch(DIRECTORY_COMMIT))['sha'] != directory_sha):
+        raise ValueError('Stale directory dispatch')
+    public = set(discover(fetch))
+    directory = inspect_site('webApps', fetch)
+    if not directory or not directory.maps:
+        raise ValueError('Missing directory or its sitemap')
+    approved = {n for n, _ in directory_entries(directory.home)} | set(FEATURED)
+    if not approved.issubset(public):
+        raise ValueError('Directory includes unconfirmed Pages projects')
+    names = sorted(approved - {'webApps'})
     with ThreadPoolExecutor(max_workers=5) as pool:
-        results = list(pool.map(lambda name:inspect_site(name,fetch), names))
-    for name, result in zip(names,results):
-        if not result:
-            print('Skipped unpublished, redirected or excluded project:', name)
-    return render([site for site in results if site],fetch(ROOT+'webApps/locales.js'))
+        results = list(pool.map(lambda name: inspect_site(name, fetch), names))
+    for name, site in zip(names, results):
+        if not site or (not site.maps and name not in SUPPLEMENT):
+            raise ValueError('Missing or invalid public site/sitemap: '+name)
+    sites = [directory, *results]
+    if any(site.fallback and site.name not in SUPPLEMENT for site in sites):
+        raise ValueError('Missing homepage in project sitemap')
+    return render(sites, fetch(ROOT+'webApps/locales.js'))
+
+
+def locations(body, kind):
+    if not body or re.search(r'<!DOCTYPE|<!ENTITY', body, re.I):
+        raise ValueError('Missing or unsafe previous sitemap')
+    tree = ET.fromstring(body)
+    values = {node.text for node in tree.iter('{'+NS+'}loc')}
+    if (tree.tag != '{'+NS+'}'+kind or not values or
+            not all(url and inside(url, ROOT) for url in values)):
+        raise ValueError('Unverified root sitemap')
+    return values
+
+
+def compare_live(files, fetch=read):
+    # Never let a transient outage, incomplete catalog or changed case erase old entries.
+    live = {name: fetch(ROOT+('' if name == 'index.html' else name)) for name in files}
+    if not all(live.values()):
+        raise ValueError('Incomplete previous deployment')
+    index, extra = 'sitemap-index.xml', 'sitemap.xml'
+    previous = locations(live[index], 'sitemapindex')
+    current = locations(files[index], 'sitemapindex')
+    removed = locations(live[extra], 'urlset') - locations(files[extra], 'urlset')
+    # Promotion from a direct homepage to a validated child sitemap is allowed.
+    if previous - current or any(not any(link.startswith(url) for link in current)
+                                 or url not in {ROOT+n+'/' for n in SUPPLEMENT} for url in removed):
+        raise ValueError('Review removed sitemap or direct URL before deployment')
+    return any(body.replace('\r\n', '\n') != files[name] for name, body in live.items())
 
 
 if __name__ == '__main__':
-    files = build()
+    files = build(directory_sha=os.environ.get('DIRECTORY_SHA', ''))
+    changed = compare_live(files)
+    print('Deployment needed:', changed)
+    if os.environ.get('GITHUB_OUTPUT'):
+        with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
+            print('changed='+str(changed).lower(), file=output)
     out = BASE/'dist'
     out.mkdir(exist_ok=True)
-    for name,content in files.items():
-        (out / name).write_text(content,encoding='utf-8',newline='\n')
-    # Ignored, local portal for the webapp-kit preview catalog.
-    (BASE/'index.html').write_text(files['index.html'],encoding='utf-8',newline='\n')
+    for name, content in files.items():
+        (out/name).write_text(content, encoding='utf-8', newline='\n')
+    (BASE/'index.html').write_text(files['index.html'], encoding='utf-8', newline='\n')
