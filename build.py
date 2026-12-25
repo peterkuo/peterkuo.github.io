@@ -177,7 +177,7 @@ def xml(urls, is_index=False):
 
 
 def directory_entries(html):
-    entries = re.findall(r'<a class="entry [a-z]+" href="https://peterkuo\.github\.io/([A-Za-z0-9][\w-]*)/">(?:(?!</a>).)*?<strong data-text="(app\d+)">', html, re.S)
+    entries = re.findall(r'<a class="entry [a-z]+"(?:\s+data-region="[A-Z]{2}")?\s+href="https://peterkuo\.github\.io/([A-Za-z0-9][\w-]*)/"(?:\s+data-region="[A-Z]{2}")?>(?:(?!</a>).)*?<strong data-text="(app\d+)">', html, re.S)
     if (not entries or len(entries) != html.count('<a class="entry ')
             or len({n.lower() for n, _ in entries}) != len(entries)
             or any(n in FEATURED for n, _ in entries)
@@ -216,9 +216,11 @@ def render(sites, locale_src):
     labels = {}
     for lang, wording in text.items():
         m = messages[lang]
+        meta_line = m.get('heroMeta', '')
+        typing_name = m.get('app14', 'Typing Studio')
         labels[lang] = [m['name'],m['auto'],m['language'],m['directory'],m['download'],m['help'],
-                        *wording,[m[k] if k else name for name,k in links.items()]]
-        if len(wording)!=5 or any(not v for v in labels[lang][:-1]) or not all(labels[lang][-1]):
+                        *wording,[m[k] if k else name for name,k in links.items()], meta_line, typing_name]
+        if len(wording)!=5 or any(not v for v in labels[lang][:11]) or not all(labels[lang][11]):
             raise ValueError(lang)
     tools = '\n'.join('<a class="tool" href="{}" data-kind="{}">{}</a>'.format(
         escape(by_name[name].url), 'app' if key else 'other', escape(title))

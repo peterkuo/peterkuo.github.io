@@ -9,7 +9,7 @@ def project(name):
 
 
 def fixture():
-    tools = '<a class="entry blue" href="'+ROOT+'webClock/"><strong data-text="app0">Clock</strong></a>'
+    tools = '<a class="entry blue" href="'+ROOT+'webClock/" data-region="TW"><strong data-text="app0">Clock</strong></a>'
     tools += '<a class="entry blue" href="'+ROOT+'typing-test-zh/"><strong data-text="app1">Typing</strong></a>'
     words = {k:dict(name=k, auto='auto', language='language', directory='directory',
                     download='download', help='help', app0='Clock', app1='Typing') for k in json.loads((BASE/'text.json').read_text('utf-8'))}
