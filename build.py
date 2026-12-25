@@ -239,11 +239,11 @@ def build(fetch=read, directory_sha=''):
     with ThreadPoolExecutor(max_workers=5) as pool:
         results = list(pool.map(lambda name: inspect_site(name, fetch), names))
     for name, site in zip(names, results):
-        if not site or (not site.maps and name not in SUPPLEMENT):
-            raise ValueError('Missing or invalid public site/sitemap: '+name)
+        if not site:
+            raise ValueError('Missing or invalid public site: '+name)
+        if site.fallback and name not in SUPPLEMENT:
+            print(f'::notice::{name} has no valid project sitemap yet; indexing homepage in root sitemap.xml')
     sites = [directory, *results]
-    if any(site.fallback and site.name not in SUPPLEMENT for site in sites):
-        raise ValueError('Missing homepage in project sitemap')
     return render(sites, fetch(ROOT+'webApps/locales.js'))
 
 
@@ -268,8 +268,7 @@ def compare_live(files, fetch=read):
     current = locations(files[index], 'sitemapindex')
     removed = locations(live[extra], 'urlset') - locations(files[extra], 'urlset')
     # Promotion from a direct homepage to a validated child sitemap is allowed.
-    if previous - current or any(not any(link.startswith(url) for link in current)
-                                 or url not in {ROOT+n+'/' for n in SUPPLEMENT} for url in removed):
+    if previous - current or any(not any(link.startswith(url) for link in current) for url in removed):
         raise ValueError('Review removed sitemap or direct URL before deployment')
     return any(body.replace('\r\n', '\n') != files[name] for name, body in live.items())
 

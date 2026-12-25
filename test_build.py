@@ -56,23 +56,30 @@ class Checks(unittest.TestCase):
         f[API+'1'] = json.dumps(json.loads(f[API+'1'])+[project('fresh')])
         f[ROOT+'webApps/locales.js'] = f[ROOT+'webApps/locales.js'].replace('"app0":','"app2":"Fresh","app0":')
         f[ROOT+'fresh/'] = '<title>Fresh</title>'
-        with self.assertRaises(ValueError):
-            build(f.get)
+        with_fallback = build(f.get)
+        self.assertIn(ROOT+'fresh/', links(with_fallback['sitemap.xml']))
+        self.assertTrue(compare_live(with_fallback, live.get))
         f[ROOT+'fresh/sitemap.xml'] = xml([ROOT+'fresh/'])
         current = build(f.get)
-        self.assertTrue(compare_live(current,live.get))
+        self.assertNotIn(ROOT+'fresh/', links(current['sitemap.xml']))
+        self.assertIn(ROOT+'fresh/sitemap.xml', links(current['sitemap-index.xml']))
+        live_fallback = {ROOT+('' if k=='index.html' else k):v for k,v in with_fallback.items()}
+        self.assertTrue(compare_live(current, live_fallback.get))
         live[ROOT+'sitemap-index.xml'] = current['sitemap-index.xml']
         with self.assertRaises(ValueError):
             compare_live(previous, live.get)
 
     def test_reject_exclusion_missing_and_private(self):
         for url, body in [('webClock/', '<meta name="robots" content="noindex">'),
-                          ('webClock/sitemap.xml', None),('webClock/sitemap.xml','<x/>'),
-                          ('webClock/sitemap.xml',xml([ROOT+'webClock/other']))]:
+                          ('webClock/', None)]:
             f=fixture()
             f[ROOT+url]=body
             with self.assertRaises(ValueError):
                 build(f.get)
+        f=fixture()
+        f[ROOT+'webClock/sitemap.xml']=None
+        fallback=build(f.get)
+        self.assertIn(ROOT+'webClock/', links(fallback['sitemap.xml']))
         f=fixture()
         f[ROOT+'webApps/']=f[ROOT+'webApps/'].replace('webClock/', 'Internal/')
         with self.assertRaises(ValueError):
