@@ -189,12 +189,24 @@ def directory_entries(html):
     return entries
 
 
+def parse_locales(locale_src):
+    dec = json.JSONDecoder()
+    messages, pos = dec.raw_decode(locale_src, locale_src.index('{', locale_src.index('const messages =')))
+    for m in re.finditer(r'Object\.entries\(\s*(?=\{)', locale_src[pos:]):
+        patch, _ = dec.raw_decode(locale_src, pos + m.end())
+        if isinstance(patch, dict):
+            for code, labels in patch.items():
+                if code in messages and isinstance(labels, dict):
+                    messages[code].update(labels)
+    return messages
+
+
 def render(sites, locale_src):
     by_name = {s.name: s for s in sites}
     if not all(n in by_name for n in FEATURED):
         raise ValueError('Featured page missing, keep previous deployment')
     entries = directory_entries(by_name['webApps'].home)
-    messages = json.JSONDecoder().raw_decode(locale_src.split('const messages =',1)[1].lstrip())[0]
+    messages = parse_locales(locale_src)
     text = json.loads((BASE/'text.json').read_text('utf-8'))
     if len(text) != 18:
         raise ValueError('Check directory translations')
