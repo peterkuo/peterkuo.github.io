@@ -31,6 +31,7 @@ jobs:
         run: python3 build.py
         env:
           DIRECTORY_SHA: ${{ inputs.directory_sha }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/upload-pages-artifact@v4
         if: steps.generate.outputs.changed == 'true'
         with:

@@ -33,7 +33,11 @@ def read(url):
     # Never follow a project redirect or forward credentials to another origin.
     if not (url.startswith(ROOT) or url.startswith(API) or url == DIRECTORY_COMMIT):
         raise ValueError(url)
-    req = Request(url, headers={'User-Agent': 'peterkuo-pages-sitemap/1'})
+    headers = {'User-Agent': 'peterkuo-pages-sitemap/1'}
+    token = os.environ.get('GITHUB_TOKEN', '').strip()
+    if token and url.startswith('https://api.github.com/'):
+        headers['Authorization'] = 'Bearer ' + token
+    req = Request(url, headers=headers)
     for delay in [0, 1, 3]:
         time.sleep(delay)
         try:
