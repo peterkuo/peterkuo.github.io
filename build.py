@@ -205,6 +205,18 @@ def parse_locales(locale_src):
     return messages
 
 
+PICKS = (
+    ('typing-studio', '⌨️'),
+    ('xiangqi-master', '♟️'),
+    ('chess-master', '♚'),
+    ('note-paper', '📝'),
+    ('mental-math', '🧮'),
+    ('big-text-board', '🪧'),
+    ('find-me', '🧭'),
+    ('dice', '🎲'),
+)
+
+
 def render(sites, locale_src):
     by_name = {s.name: s for s in sites}
     if not all(n in by_name for n in FEATURED):
@@ -217,21 +229,23 @@ def render(sites, locale_src):
     links = {name:key for name,key in entries if name in by_name and name not in FEATURED}
     for name in sorted(set(by_name)-set(FEATURED)-links.keys(),key=str.casefold):
         links[name] = None
+    entry_keys = dict(entries)
     labels = {}
     for lang, wording in text.items():
         m = messages[lang]
         meta_line = m.get('heroMeta', '')
-        typing_name = m.get('app14', 'Typing Studio')
+        typing_name = m.get(entry_keys.get('typing-studio', 'app14'), 'Typing Studio')
+        pick_titles = [m.get(entry_keys.get(slug, ''), slug) for slug, _ in PICKS]
         labels[lang] = [m['name'],m['auto'],m['language'],m['directory'],m['download'],m['help'],
-                        *wording,[m[k] if k else name for name,k in links.items()], meta_line, typing_name]
-        if len(wording)!=5 or any(not v for v in labels[lang][:11]) or not all(labels[lang][11]):
+                        *wording, pick_titles, meta_line, typing_name]
+        if len(wording)!=5 or any(not v for v in labels[lang][:11]):
             raise ValueError(lang)
-    tools = '\n'.join('<a class="tool" href="{}" data-kind="{}">{}</a>'.format(
-        escape(by_name[name].url), 'app' if key else 'other', escape(title))
-        for (name,key),title in zip(links.items(),labels['en'][-1]))
+    picks_html = '\n'.join(
+        '<a class="pick-card" href="{}" data-slug="{}"><span class="pick-ico" aria-hidden="true">{}</span><span class="pick-name">{}</span><span class="pick-go" aria-hidden="true">↗</span></a>'.format(
+            escape(ROOT + slug + '/'), escape(slug), ico, escape(title))
+        for (slug, ico), title in zip(PICKS, labels['en'][11]))
     template = (BASE/'home.html').read_text('utf-8')
-    template = template.replace('__SECTION__','All projects' if None in links.values() else 'Browser tools')
-    html = template.replace('<!--TOOLS-->',tools).replace('__TOTAL__',str(len(links)))
+    html = template.replace('<!--PICKS-->', picks_html).replace('__TOTAL__', str(len(links)))
     html = html.replace('__TEXT__', json.dumps(labels,ensure_ascii=False).replace('<',r'\u003c'))
     maps = {link: urls for s in sites for link,urls in s.maps.items()}
     other = {ROOT} | {s.url for s in sites if s.fallback}
