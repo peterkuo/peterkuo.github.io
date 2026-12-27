@@ -50,6 +50,10 @@ button{min-width:40px;font-weight:700}
 .card strong{display:block;font-size:clamp(1.25rem,2.1vw,1.55rem);letter-spacing:-.025em;line-height:1.22;margin-bottom:5px}
 .card span.desc{display:block;font-size:.92rem;line-height:1.45;opacity:.88}
 .tag-pill{display:inline-block;margin-top:8px;font-size:.76rem;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.55)}
+.card-link::after{content:'';position:absolute;inset:0;border-radius:inherit}
+.card-sublinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;position:relative;z-index:2}
+.card-sub{display:inline-flex;align-items:center;gap:4px;font-size:.76rem;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.72);border:1px solid rgba(86,56,30,.18);transition:background .12s,border-color .12s}
+.card-sub:hover{background:#fff;border-color:currentColor}
 .hub-strip{margin-top:16px;border-radius:18px;padding:16px 20px;background:#eceee6;border:1px solid #d5dbd1;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .hub-main{display:flex;align-items:center;gap:12px;flex:1;min-width:220px}
 .hub-main strong{font-size:1.12rem;letter-spacing:-.02em}
@@ -131,7 +135,7 @@ dialog a{display:block;padding:10px 0}
       <span class="arrow" aria-hidden="true">↗</span>
     </a>
 
-    <a class="card typing" id="typing" href="https://peterkuo.github.io/typing-studio/">
+    <div class="card typing">
       <svg viewBox="0 0 100 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <rect x="8" y="10" width="84" height="36" rx="8" fill="#fbf7f0"/>
         <rect x="16" y="17" width="11" height="9" rx="2" fill="#e6cfa9"/>
@@ -142,12 +146,17 @@ dialog a{display:block;padding:10px 0}
         <rect x="25" y="31" width="50" height="8" rx="3" fill="#dfbe92"/>
       </svg>
       <div>
-        <strong id="typingTitle">Typing Studio</strong>
-        <span class="desc" id="typingDesc">17 world keyboards, floating hands, 100% offline.</span>
-        <span class="tag-pill" id="typingTag">17 Keyboards · Zero Ads</span>
+        <a class="card-link" id="typing" href="https://peterkuo.github.io/typing-studio/">
+          <strong id="typingTitle">Typing Studio</strong>
+          <span class="desc" id="typingDesc">17 world keyboards, floating hands, 100% offline.</span>
+        </a>
+        <div class="card-sublinks">
+          <a class="card-sub" id="typingChartsLink" href="https://peterkuo.github.io/typing-studio/charts/">🖨️ 17 Charts</a>
+          <a class="card-sub" id="typingTeachersLink" href="https://peterkuo.github.io/typing-studio/teachers/">🏫 Teachers</a>
+        </div>
       </div>
       <span class="arrow" aria-hidden="true">↗</span>
-    </a>
+    </div>
 
     <a class="card board" id="board" href="https://peterkuo.github.io/webApps/about/board-games/">
       <svg viewBox="0 0 100 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -204,20 +213,20 @@ dialog a{display:block;padding:10px 0}
 
 <script>
 'use strict';
-const APP_VERSION='v007';
+const APP_VERSION='v008';
 document.getElementById('version').textContent=APP_VERSION;
 document.getElementById('dialogVer').textContent='TaiOne · Taiwan · '+APP_VERSION;
 const translations=__TEXT__;
 const get=id=>document.getElementById(id);
 const picker=get('lang'), key='pagesHome.language';
 const EXTRA={
-  en:{typingDesc:'17 world keyboards, floating hands, 100% offline.',typingTag:'17 Keyboards · Zero Ads',blinkTag:'Windows · Portable · RAW',boardTitle:'Offline Board & Chess Hall',boardDesc:'Xiangqi, Chess, Go, Gomoku & Othello — grandmaster WASM AI.',boardTag:'Human-Ceiling AI · Offline',picks:'★ TaiOne’s Picks',pdf:'📄 Zero-Upload PDF',region:'🌏 Regional (8 Countries)',filter:'Filter tools…',regionCode:'US'},
-  'zh-TW':{typingDesc:'17 國鍵盤、浮動雙手引導，100% 離線零廣告。',typingTag:'17 國鍵盤・學校友善',blinkTag:'Windows・免安裝・RAW 挑片',boardTitle:'離線棋院 · 人類天花板 AI',boardDesc:'象棋、西洋棋、19 路圍棋、五子棋、黑白棋特級大師引擎。',boardTag:'人類天花板 AI・離線對弈',picks:'★ 作者精選推薦',pdf:'📄 零上傳 PDF 專區',region:'🌏 各國特化（台灣等 8 國）',filter:'快速篩選工具…',regionCode:'TW'},
-  'zh-CN':{typingDesc:'17 国键盘、浮动双手引导，100% 离线零广告。',typingTag:'17 国键盘 · 无广告',blinkTag:'Windows · 免安装 · RAW',boardTitle:'离线棋院 · 人类天花板 AI',boardDesc:'象棋、国际象棋、19 路围棋、五子棋、黑白棋大师引擎。',boardTag:'人类天花板 AI · 离线',picks:'★ 作者精选',pdf:'📄 零上传 PDF 专区',region:'🌏 各国特化目录',filter:'快速筛选工具…',regionCode:'TW'},
-  ja:{typingDesc:'17言語キーボード・指ガイド・完全オフライン無料。',typingTag:'17キーボード・広告なし',blinkTag:'Windows・ポータブル・RAW',boardTitle:'オフライン棋院・世界王者AI',boardDesc:'将棋・囲碁・チェス・シャンチー・リバーシを完全オフラインで。',boardTag:'世界王者級AI・オフライン',picks:'★ 作者のおすすめ',pdf:'📄 オフラインPDF',region:'🌏 日本特化アプリ',filter:'ツールを絞り込む…',regionCode:'JP'},
-  ko:{typingDesc:'17개 키보드, 손가락 가이드, 100% 오프라인 무료.',typingTag:'17 키보드 · 광고 없음',blinkTag:'Windows · 무설치 · RAW',boardTitle:'오프라인 기원 · 그랜드마스터 AI',boardDesc:'체스, 바둑, 오목, 오델로, 장기 — WASM 신경망 AI.',boardTag:'최고 수준 AI · 오프라인',picks:'★ 제작자 추천',pdf:'📄 오프라인 PDF',region:'🌏 한국 특화 앱',filter:'도구 검색…',regionCode:'KR'},
-  de:{typingDesc:'17 Tastaturen, Fingerführung, 100% offline & werbefrei.',typingTag:'17 Layouts · Werbefrei',blinkTag:'Windows · Portabel · RAW',boardTitle:'Offline-Brettspiele & Schach',boardDesc:'Schach, Go, Xiangqi, Othello & Gomoku mit WASM-Großmeister-KI.',boardTag:'Großmeister-KI · Offline',picks:'★ Empfehlungen',pdf:'📄 Offline-PDF',region:'🌏 Regional (DE)',filter:'Tools filtern…',regionCode:'DE'},
-  fr:{typingDesc:'17 claviers, guide des doigts, 100% hors ligne sans pub.',typingTag:'17 claviers · Sans pub',blinkTag:'Windows · Portable · RAW',boardTitle:'Jeux de plateau & Échecs',boardDesc:'Échecs, Go, Xiangqi, Othello et Gomoku avec IA grand maître.',boardTag:'IA Grand Maître · Hors ligne',picks:'★ Sélection',pdf:'📄 PDF hors ligne',region:'🌏 Régional (FR)',filter:'Filtrer les outils…',regionCode:'FR'}
+  en:{typingDesc:'17 world keyboards, floating hands, 100% offline.',typingCharts:'🖨️ 17 Charts',typingTeachers:'🏫 Teachers',blinkTag:'Windows · Portable · RAW',boardTitle:'Offline Board & Chess Hall',boardDesc:'Xiangqi, Chess, Go, Gomoku & Othello — grandmaster WASM AI.',boardTag:'Human-Ceiling AI · Offline',picks:'★ TaiOne’s Picks',pdf:'📄 Zero-Upload PDF',region:'🌏 Regional (8 Countries)',filter:'Filter tools…',regionCode:'US'},
+  'zh-TW':{typingDesc:'17 國鍵盤、浮動雙手引導，100% 離線零廣告。',typingCharts:'🖨️ 17 國指法海報',typingTeachers:'🏫 免費教室',blinkTag:'Windows・免安裝・RAW 挑片',boardTitle:'離線棋院 · 人類天花板 AI',boardDesc:'象棋、西洋棋、19 路圍棋、五子棋、黑白棋特級大師引擎。',boardTag:'人類天花板 AI・離線對弈',picks:'★ 作者精選推薦',pdf:'📄 零上傳 PDF 專區',region:'🌏 各國特化（台灣等 8 國）',filter:'快速篩選工具…',regionCode:'TW'},
+  'zh-CN':{typingDesc:'17 国键盘、浮动双手引导，100% 离线零广告。',typingCharts:'🖨️ 17 国指法海报',typingTeachers:'🏫 免费教室',blinkTag:'Windows · 免安装 · RAW',boardTitle:'离线棋院 · 人类天花板 AI',boardDesc:'象棋、国际象棋、19 路围棋、五子棋、黑白棋大师引擎。',boardTag:'人类天花板 AI · 离线',picks:'★ 作者精选',pdf:'📄 零上传 PDF 专区',region:'🌏 各国特化目录',filter:'快速筛选工具…',regionCode:'TW'},
+  ja:{typingDesc:'17言語キーボード・指ガイド・完全オフライン無料。',typingCharts:'🖨️ 17言語表',typingTeachers:'🏫 教室向け',blinkTag:'Windows・ポータブル・RAW',boardTitle:'オフライン棋院・世界王者AI',boardDesc:'将棋・囲碁・チェス・シャンチー・リバーシを完全オフラインで。',boardTag:'世界王者級AI・オフライン',picks:'★ 作者のおすすめ',pdf:'📄 オフラインPDF',region:'🌏 日本特化アプリ',filter:'ツールを絞り込む…',regionCode:'JP'},
+  ko:{typingDesc:'17개 키보드, 손가락 가이드, 100% 오프라인 무료.',typingCharts:'🖨️ 17개 자판표',typingTeachers:'🏫 교실 안내',blinkTag:'Windows · 무설치 · RAW',boardTitle:'오프라인 기원 · 그랜드마스터 AI',boardDesc:'체스, 바둑, 오목, 오델로, 장기 — WASM 신경망 AI.',boardTag:'최고 수준 AI · 오프라인',picks:'★ 제작자 추천',pdf:'📄 오프라인 PDF',region:'🌏 한국 특화 앱',filter:'도구 검색…',regionCode:'KR'},
+  de:{typingDesc:'17 Tastaturen, Fingerführung, 100% offline & werbefrei.',typingCharts:'🖨️ 17 Vorlagen',typingTeachers:'🏫 Unterricht',blinkTag:'Windows · Portabel · RAW',boardTitle:'Offline-Brettspiele & Schach',boardDesc:'Schach, Go, Xiangqi, Othello & Gomoku mit WASM-Großmeister-KI.',boardTag:'Großmeister-KI · Offline',picks:'★ Empfehlungen',pdf:'📄 Offline-PDF',region:'🌏 Regional (DE)',filter:'Tools filtern…',regionCode:'DE'},
+  fr:{typingDesc:'17 claviers, guide des doigts, 100% hors ligne sans pub.',typingCharts:'🖨️ 17 schémas',typingTeachers:'🏫 Enseignants',blinkTag:'Windows · Portable · RAW',boardTitle:'Jeux de plateau & Échecs',boardDesc:'Échecs, Go, Xiangqi, Othello et Gomoku avec IA grand maître.',boardTag:'IA Grand Maître · Hors ligne',picks:'★ Sélection',pdf:'📄 PDF hors ligne',region:'🌏 Régional (FR)',filter:'Filtrer les outils…',regionCode:'FR'}
 };
 function match(tag){
   const [base,...rest]=(tag||'').toLowerCase().replaceAll('_','-').split('-');
@@ -240,7 +249,8 @@ function show(choice){
   if(row[12]) get('subline').textContent=row[12];
   if(row[13]) get('typingTitle').textContent=row[13];
   get('typingDesc').textContent=ex.typingDesc;
-  get('typingTag').textContent=ex.typingTag;
+  get('typingChartsLink').textContent=ex.typingCharts;
+  get('typingTeachersLink').textContent=ex.typingTeachers;
   get('blinkTag').textContent=ex.blinkTag;
   get('boardTitle').textContent=ex.boardTitle;
   get('boardDesc').textContent=ex.boardDesc;
