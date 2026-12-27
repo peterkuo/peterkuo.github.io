@@ -19,7 +19,7 @@
 <meta name="twitter:description" content="BlinkView photo viewer, 17-language Typing Studio, grandmaster offline chess, 44 mahjong &amp; poker games, zero-upload PDF tools, and 21-country calculators by TaiOne.">
 <link rel="canonical" href="https://peterkuo.github.io/">
 <link rel="sitemap" type="application/xml" href="https://peterkuo.github.io/sitemap-index.xml">
-<title>TaiOne — Tools &amp; software · BlinkView, Typing Studio &amp; webApps</title>
+<title>Tools &amp; software · Ai for All — by TaiOne</title>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"CollectionPage","name":"TaiOne — Free Offline Software & Browser Tools","url":"https://peterkuo.github.io/","description":"Zero-ad, offline-first open-source browser tools and Windows software by TaiOne.","creator":{"@type":"Person","name":"TaiOne","url":"https://peterkuo.github.io/"},"hasPart":[{"@type":"SoftwareApplication","name":"BlinkView","url":"https://peterkuo.github.io/BlinkView/","applicationCategory":"MultimediaApplication","operatingSystem":"Windows","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"WebApplication","name":"Typing Studio","url":"https://peterkuo.github.io/typing-studio/","applicationCategory":"EducationalApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"CollectionPage","name":"TaiOne Offline Board & Chess Hall","url":"https://peterkuo.github.io/webApps/about/board-games/"},{"@type":"CollectionPage","name":"TaiOne Mahjong & Poker Hall","url":"https://peterkuo.github.io/webApps/?tag=cards"},{"@type":"CollectionPage","name":"TaiOne Zero-Upload PDF & Document Suite","url":"https://peterkuo.github.io/webApps/about/pdf-tools/"},{"@type":"CollectionPage","name":"TaiOne 21-Country Local Calculators & Tools","url":"https://peterkuo.github.io/webApps/?tag=regional"},{"@type":"WebApplication","name":"webApps","url":"https://peterkuo.github.io/webApps/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}
 </script>
@@ -31,8 +31,9 @@ a{color:inherit;text-decoration:none}
 a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #147366;outline-offset:3px}
 header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:24px}
 .brand-head{min-width:0;flex:1}
-.brand-row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.brand-mark{font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#136957;background:#e1efe7;padding:2px 9px;border-radius:999px}
+.brand-row{display:flex;align-items:baseline;gap:8px 12px;flex-wrap:wrap}
+.spirit-pill{font-size:.82rem;font-weight:800;letter-spacing:.03em;color:#136957;background:#e1efe7;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.byline{font-size:.86rem;font-weight:600;color:#52665f;white-space:nowrap}
 h1{font-size:clamp(1.35rem,2.8vw,1.95rem);line-height:1.22;letter-spacing:-.03em;font-weight:750;margin:0}
 .subline{margin:6px 0 0;color:#52665f;font-size:.9rem;line-height:1.45}
 .settings{display:flex;align-items:center;gap:8px;flex:none;color:#52665f;font-size:.85rem}
@@ -124,8 +125,9 @@ dialog a{display:block;padding:10px 0}
 <header>
   <div class="brand-head">
     <div class="brand-row">
-      <span class="brand-mark" dir="ltr">TaiOne</span>
       <h1 id="title">Tools &amp; software</h1>
+      <span class="spirit-pill" dir="ltr">Ai for All</span>
+      <span class="byline" dir="ltr">by TaiOne</span>
     </div>
     <p class="subline" id="subline">No install · Ad-free · Open source · Free · Downloadable for offline use</p>
   </div>
@@ -267,7 +269,7 @@ dialog a{display:block;padding:10px 0}
 
 <script>
 'use strict';
-const APP_VERSION='v009';
+const APP_VERSION='v010';
 const TOTAL_COUNT='__TOTAL__';
 document.getElementById('version').textContent=APP_VERSION;
 document.getElementById('dialogVer').textContent='TaiOne · Taiwan · '+APP_VERSION;
@@ -376,7 +378,7 @@ function show(choice){
   picker.value=choice;
   picker.setAttribute('aria-label',row[2]);
   get('help').setAttribute('aria-label',row[5]);
-  document.title='TaiOne — '+row[6]+' · BlinkView, Typing Studio & webApps';
+  document.title=row[6]+' · Ai for All — by TaiOne';
   for(const [id,n] of Object.entries({save:4,title:6,photos:8,note:10}))get(id).textContent=row[n];
   if(row[12]) get('subline').textContent=row[12];
   if(row[13]) get('typingTitle').textContent=row[13];
