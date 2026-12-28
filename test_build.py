@@ -17,6 +17,17 @@ def fixture():
     records = [project(n) for n in sorted(pages)] + [project('peterkuo.github.io'),
         dict(project('Internal'), private=True), dict(project('Source'), has_pages=False)]
     return {API+'1':json.dumps(records), ROOT+'webApps/': tools,
+            ROOT+'webApps/app.js': """const TAG_SETS = {
+              board: new Set(['typing-test-zh','not-listed']), cards: new Set([]),
+              mahjong: new Set([]), pdf: new Set([]), picks: new Set(['typing-test-zh'])
+};
+const AUDIENCE_SETS = {
+              kids: new Set([])
+};
+const CAT_FALLBACK = {twoPlayer:'board', cardGames:'cards', writingTools:'pdf'};""",
+            ROOT+'webApps/directory-view.js': """const directoryGroups = {
+              twoPlayer: [], cardGames: [], writingTools: ['webClock','typing-test-zh']
+};""",
             ROOT+'typing-test-zh/':'<title>Typing</title>',
             ROOT+'webApps/sitemap.xml':xml([ROOT+'webApps/']),
             ROOT+'BlinkView/sitemap.xml':xml([ROOT+'BlinkView/']),
@@ -31,6 +42,25 @@ def links(doc):
 
 
 class Checks(unittest.TestCase):
+    def test_category_refresh(self):
+        data = fixture()
+        key = ROOT+'webApps/app.js'
+        html = build(data.get)['index.html']
+        self.assertIn('1 款棋類', html)
+        self.assertIn('0 款工具・檔案不離機', html)
+        data[key] = data[key].replace("'typing-test-zh','not-listed'", "'not-listed'")
+        html = build(data.get)['index.html']
+        self.assertIn('0 款棋類', html)
+        self.assertIn('1 款工具・檔案不離機', html)
+        data[key] = data[key].replace('new Set([])', 'new Set(["typing-test-zh"])', 2)
+        html = build(data.get)['index.html']
+        self.assertIn('1 款牌類', html)
+        self.assertIn('1 大麻將', html)
+        self.assertNotRegex(html, r'__[A-Z]+__')
+        data[key] = ''
+        with self.assertRaises(ValueError):
+            build(data.get)
+
     def test_regional_counts(self):
         data = fixture()
         html = build(data.get)['index.html']

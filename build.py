@@ -217,7 +217,48 @@ PICKS = (
 )
 
 
-def render(sites, locale_src):
+def directory_lists(source, name):
+    """Read static slug arrays only. Never execute downloaded JavaScript."""
+    block = re.search(r'const '+name+r'\s*=\s*\{(.*?)\n\};', source or '', re.S)
+    if not block:
+        raise ValueError('Missing directory data: '+name)
+    body = block[1].replace('new Set(', '').replace('])', ']')
+    body = re.sub(r'(\w+)\s*:', r'"\1":', body).replace("'", '"')
+    groups = json.loads('{' + body.rstrip().rstrip(',') + '}')
+    if not groups or any(not isinstance(items, list) or
+                         not all(isinstance(s, str) and re.fullmatch(r'[\w-]+', s) for s in items)
+                         for items in groups.values()):
+        raise ValueError('Invalid directory data: '+name)
+    return groups
+
+
+def category_counts(directory, app, view):
+    # Match webApps computeTags: explicit tags first, category only for untagged entries.
+    listed = {slug for slug, _ in directory_entries(directory)}
+    tags = directory_lists(app, 'TAG_SETS')
+    groups = directory_lists(view, 'directoryGroups')
+    audiences = directory_lists(app, 'AUDIENCE_SETS')
+    fallback = re.search(r'const CAT_FALLBACK\s*=\s*\{(.*?)\};', app, re.S)
+    if not fallback or not {'board','mahjong','cards','pdf'} <= tags.keys():
+        raise ValueError('Missing public categories')
+    mapping = dict(re.findall(r"(\w+):\s*'([\w-]+)'", fallback[1]))
+    if not {'twoPlayer','cardGames','writingTools'} <= groups.keys() & mapping.keys():
+        raise ValueError('Missing directory groups')
+    members = {key: listed.intersection(items) for key, items in tags.items() if key != 'picks'}
+    masters = {slug for slug in listed if slug.endswith('-master')}
+    regional = {re.search(r'github\.io/([\w-]+)/', row)[1]
+                for row in re.findall(r'<a class="entry [a-z]+"[^>]+>', directory) if 'data-region=' in row}
+    remaining = listed.difference(masters, regional, *members.values(), *audiences.values())
+    for group, items in groups.items():
+        if mapping.get(group) in members:
+            members[mapping[group]].update(remaining.intersection(items))
+        remaining.difference_update(items)
+    return dict(BOARD=len(members['board']), MASTERS=len(masters),
+                CARDS=len(members['cards'] | members['mahjong']),
+                MAHJONG=len(members['mahjong']), PDF=len(members['pdf']))
+
+
+def render(sites, locale_src, counts):
     by_name = {s.name: s for s in sites}
     if not all(n in by_name for n in FEATURED):
         raise ValueError('Featured page missing, keep previous deployment')
@@ -250,6 +291,8 @@ def render(sites, locale_src):
             .replace('__TOTAL__', str(len(entries)))
             .replace('__REGIONS__', str(len(set(regions))))
             .replace('__REGIONAL__', str(len(regions))))
+    for key, count in counts.items():
+        html = html.replace('__'+key+'__', str(count))
     html = html.replace('__TEXT__', json.dumps(labels,ensure_ascii=False).replace('<',r'\u003c'))
     maps = {link: urls for s in sites for link,urls in s.maps.items()}
     other = {ROOT} | {s.url for s in sites if s.fallback}
@@ -268,6 +311,8 @@ def build(fetch=read, directory_sha=''):
     directory = inspect_site('webApps', fetch)
     if not directory or not directory.maps:
         raise ValueError('Missing directory or its sitemap')
+    counts = category_counts(directory.home, fetch(ROOT+'webApps/app.js'),
+                             fetch(ROOT+'webApps/directory-view.js'))
     approved = {n for n, _ in directory_entries(directory.home)} | set(FEATURED)
     if not approved.issubset(public):
         raise ValueError('Directory includes unconfirmed Pages projects')
@@ -280,7 +325,7 @@ def build(fetch=read, directory_sha=''):
         if site.fallback and name not in SUPPLEMENT:
             print(f'::notice::{name} has no valid project sitemap yet; indexing homepage in root sitemap.xml')
     sites = [directory, *results]
-    return render(sites, fetch(ROOT+'webApps/locales.js'))
+    return render(sites, fetch(ROOT+'webApps/locales.js'), counts)
 
 
 def locations(body, kind):

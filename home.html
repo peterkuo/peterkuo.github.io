@@ -6,7 +6,7 @@
 <meta name="google-site-verification" content="sS6SFQzbdphaP0U0rp6P0CCp102t5rl9diOV5Gc1uXQ">
 <meta name="msvalidate.01" content="CEA16284A77B128C1C9AF91350E87D35">
 <meta name="author" content="TaiOne">
-<meta name="description" content="Free, ad-free, open-source browser tools and Windows software by TaiOne. BlinkView photo viewer, 17-language Typing Studio, grandmaster offline board games, 45 mahjong &amp; poker games, zero-upload PDF suite, regional local tools, and __TOTAL__ offline webApps.">
+<meta name="description" content="Free, ad-free, open-source browser tools and Windows software by TaiOne. BlinkView photo viewer, 17-language Typing Studio, grandmaster offline board games, __CARDS__ mahjong &amp; poker games, zero-upload PDF suite, regional local tools, and __TOTAL__ offline webApps.">
 <meta name="keywords" content="TaiOne, BlinkView, Typing Studio, webApps, offline chess Stockfish Pikafish, mahjong poker mental poker, zero-upload PDF tools, regional tax calculators, Windows photo viewer, open source">
 <meta name="theme-color" content="#f7f7f2">
 <meta property="og:type" content="website">
@@ -16,7 +16,7 @@
 <meta property="og:description" content="Zero-ad, offline-first open-source software by TaiOne: BlinkView photo viewer, 17-language Typing Studio, grandmaster board games, mahjong &amp; poker hall, zero-upload PDF suite, and regional local tools.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="TaiOne — Free Offline Software, Board &amp; Card Games &amp; __TOTAL__ Web Apps">
-<meta name="twitter:description" content="BlinkView photo viewer, 17-language Typing Studio, grandmaster offline chess, 45 mahjong &amp; poker games, zero-upload PDF tools, and regional calculators by TaiOne.">
+<meta name="twitter:description" content="BlinkView photo viewer, 17-language Typing Studio, grandmaster offline chess, __CARDS__ mahjong &amp; poker games, zero-upload PDF tools, and regional calculators by TaiOne.">
 <link rel="canonical" href="https://peterkuo.github.io/">
 <link rel="sitemap" type="application/xml" href="https://peterkuo.github.io/sitemap-index.xml">
 <title>Tools &amp; software · AI for All — by TaiOne</title>
@@ -194,7 +194,7 @@ dialog a{display:block;padding:10px 0}
     <a class="col-card board" id="board" href="https://peterkuo.github.io/webApps/about/board-games/">
       <div class="col-top">
         <span class="col-ico" aria-hidden="true">♟️</span>
-        <span class="col-count" id="boardCount">33 games · 9 Master AI</span>
+        <span class="col-count" id="boardCount">__BOARD__ games · __MASTERS__ Master AI</span>
       </div>
       <div>
         <strong id="boardTitle">Offline Board &amp; Chess Hall</strong>
@@ -205,7 +205,7 @@ dialog a{display:block;padding:10px 0}
     <div class="col-card cards">
       <div class="col-top">
         <span class="col-ico" aria-hidden="true">🀄</span>
-        <span class="col-count" id="cardsCount">45 games · SRA Encrypted</span>
+        <span class="col-count" id="cardsCount">__CARDS__ games · SRA Encrypted</span>
       </div>
       <div>
         <a class="card-link" id="cardsLink" href="https://peterkuo.github.io/webApps/?tag=cards">
@@ -213,7 +213,7 @@ dialog a{display:block;padding:10px 0}
           <span class="desc" id="cardsDesc">Taiwan, Riichi, HK, MCR &amp; Sichuan Mahjong plus Big Two, Hold'em, Bridge &amp; Solitaire.</span>
         </a>
         <div class="card-sublinks">
-          <a class="card-sub" id="mahjongSub" href="https://peterkuo.github.io/webApps/?tag=mahjong">🀄 5 Mahjong</a>
+          <a class="card-sub" id="mahjongSub" href="https://peterkuo.github.io/webApps/?tag=mahjong">🀄 __MAHJONG__ Mahjong</a>
           <a class="card-sub" id="pokerSub" href="https://peterkuo.github.io/webApps/?tag=cards">🃏 Poker &amp; Cards</a>
         </div>
       </div>
@@ -222,7 +222,7 @@ dialog a{display:block;padding:10px 0}
     <a class="col-card pdf" id="pdfLink" href="https://peterkuo.github.io/webApps/about/pdf-tools/">
       <div class="col-top">
         <span class="col-ico" aria-hidden="true">📄</span>
-        <span class="col-count" id="pdfCount">36 tools · Zero Upload</span>
+        <span class="col-count" id="pdfCount">__PDF__ tools · Zero Upload</span>
       </div>
       <div>
         <strong id="pdfTitle">Zero-Upload PDF &amp; Docs</strong>
@@ -292,7 +292,7 @@ dialog a{display:block;padding:10px 0}
 
 <script>
 'use strict';
-const APP_VERSION='v013';
+const APP_VERSION='v014';
 const TOTAL_COUNT='__TOTAL__';
 document.getElementById('version').textContent=APP_VERSION;
 document.getElementById('dialogVer').textContent='TaiOne · Taiwan · '+APP_VERSION;
@@ -305,9 +305,9 @@ const EXTRA={
     typingCharts:'🖨️ 17 Charts',typingTeachers:'🏫 Teachers',
     blinkTag:'Windows · Portable · RAW',
     colHeading:'Curated Collections',colSub:`Part of webApps · ${TOTAL_COUNT} offline browser tools`,
-    boardCount:'33 games · 9 Master AI',boardTitle:'Offline Board & Chess Hall',boardDesc:'Xiangqi, Chess, Go, Shogi, Gomoku, Othello, Hex & Backgammon — grandmaster WASM engines.',
-    cardsCount:'45 games · SRA Encrypted',cardsTitle:'Mahjong & Poker Hall',cardsDesc:'Taiwan, Riichi, HK, MCR & Sichuan Mahjong plus Big Two, Hold’em, Bridge & Solitaire.',mahjongSub:'🀄 5 Mahjong',pokerSub:'🃏 Poker & Cards',
-    pdfCount:'36 tools · Zero Upload',pdfTitle:'Zero-Upload PDF & Docs',pdfDesc:'Merge, split, sign & stamp locally, watermark IDs, craft resumes & print sheets — files never leave your device.',
+    boardCount:'__BOARD__ games · __MASTERS__ Master AI',boardTitle:'Offline Board & Chess Hall',boardDesc:'Xiangqi, Chess, Go, Shogi, Gomoku, Othello, Hex & Backgammon — grandmaster WASM engines.',
+    cardsCount:'__CARDS__ games · SRA Encrypted',cardsTitle:'Mahjong & Poker Hall',cardsDesc:'Taiwan, Riichi, HK, MCR & Sichuan Mahjong plus Big Two, Hold’em, Bridge & Solitaire.',mahjongSub:'🀄 __MAHJONG__ Mahjong',pokerSub:'🃏 Poker & Cards',
+    pdfCount:'__PDF__ tools · Zero Upload',pdfTitle:'Zero-Upload PDF & Docs',pdfDesc:'Merge, split, sign & stamp locally, watermark IDs, craft resumes & print sheets — files never leave your device.',
     regionCount:'__REGIONS__ countries and regions · __REGIONAL__ tools',regionTitle:'Local tools by region',regionDesc:'Choose a country or region to estimate taxes, rent, pay and postage using local rules.',
     picksHeading:'★ TaiOne’s Picks',picksSub:'8 everyday favorites to try first',
     ctaTitle:`Explore all ${TOTAL_COUNT} free offline webApps`,ctaDesc:'18 languages · Search by task, filter by tag or device, downloadable single-file offline catalog'
@@ -317,9 +317,9 @@ const EXTRA={
     typingCharts:'🖨️ 指法海報',typingTeachers:'40 分鐘教案與教材包',
     blinkTag:'Windows・免安裝・RAW 挑片',
     colHeading:'四大主題專館',colSub:`收錄於 webApps・共 ${TOTAL_COUNT} 款離線網頁工具`,
-    boardCount:'33 款棋類・9 款大師 AI',boardTitle:'離線棋院 · 人類天花板 AI',boardDesc:'象棋、西洋棋、19/9 路圍棋、將棋、五子棋、黑白棋、六貫棋、雙陸棋，特級大師 WASM 引擎。',
-    cardsCount:'45 款牌類・防作弊加密',cardsTitle:'麻將與撲克牌館',cardsDesc:'台灣 16 張、日本立直、香港、國標、四川 5 大麻將，加上大老二、德州撲克、橋牌與接龍。',mahjongSub:'🀄 5 大麻將',pokerSub:'🃏 撲克與牌類',
-    pdfCount:'36 款工具・檔案不離機',pdfTitle:'零上傳 PDF 與文件工坊',pdfDesc:'PDF 合併拆分、本機簽名蓋紅章、證件防盜浮水印、履歷工坊與影印台紙，全程離線處理。',
+    boardCount:'__BOARD__ 款棋類・__MASTERS__ 款大師 AI',boardTitle:'離線棋院 · 人類天花板 AI',boardDesc:'象棋、西洋棋、19/9 路圍棋、將棋、五子棋、黑白棋、六貫棋、雙陸棋，特級大師 WASM 引擎。',
+    cardsCount:'__CARDS__ 款牌類・防作弊加密',cardsTitle:'麻將與撲克牌館',cardsDesc:'台灣 16 張、日本立直、香港、國標、四川 __MAHJONG__ 大麻將，加上大老二、德州撲克、橋牌與接龍。',mahjongSub:'🀄 __MAHJONG__ 大麻將',pokerSub:'🃏 撲克與牌類',
+    pdfCount:'__PDF__ 款工具・檔案不離機',pdfTitle:'零上傳 PDF 與文件工坊',pdfDesc:'PDF 合併拆分、本機簽名蓋紅章、證件防盜浮水印、履歷工坊與影印台紙，全程離線處理。',
     regionCount:'__REGIONS__ 個國家與地區 · __REGIONAL__ 款工具',regionTitle:'各國專用工具',regionDesc:'選擇國家或地區，依當地規定試算薪資、稅金、租屋費用與郵資。',
     picksHeading:'★ 作者精選推薦',picksSub:'精挑 8 款代表作，一鍵立即體驗',
     ctaTitle:`探索全部 ${TOTAL_COUNT} 款免費離線工具`,ctaDesc:'支援 18 國語言・關鍵字與標籤篩選・單國切換・整包下載離線使用'
@@ -329,9 +329,9 @@ const EXTRA={
     typingCharts:'🖨️ 17 国指法海报',typingTeachers:'🏫 免费教室',
     blinkTag:'Windows · 免安装 · RAW',
     colHeading:'四大主题专馆',colSub:`收录于 webApps · 共 ${TOTAL_COUNT} 款离线网页工具`,
-    boardCount:'33 款棋类 · 9 款大师 AI',boardTitle:'离线棋院 · 人类天花板 AI',boardDesc:'象棋、国际象棋、19/9 路围棋、将棋、五子棋、黑白棋、六贯棋与双陆棋，特级大师 WASM 引擎。',
-    cardsCount:'45 款牌类 · 防作弊加密',cardsTitle:'麻将与扑克牌馆',cardsDesc:'台湾、日本立直、香港、国标、四川 5 大麻将，以及斗地主、德州扑克、桥牌与纸牌接龙。',mahjongSub:'🀄 5 大麻将',pokerSub:'🃏 扑克与牌类',
-    pdfCount:'36 款工具 · 零上传',pdfTitle:'零上传 PDF 与文档工坊',pdfDesc:'PDF 合并拆分、本地签名盖章、证件防盗水印、简历工坊与复印台纸，文件绝不离开本机。',
+    boardCount:'__BOARD__ 款棋类 · __MASTERS__ 款大师 AI',boardTitle:'离线棋院 · 人类天花板 AI',boardDesc:'象棋、国际象棋、19/9 路围棋、将棋、五子棋、黑白棋、六贯棋与双陆棋，特级大师 WASM 引擎。',
+    cardsCount:'__CARDS__ 款牌类 · 防作弊加密',cardsTitle:'麻将与扑克牌馆',cardsDesc:'台湾、日本立直、香港、国标、四川 __MAHJONG__ 大麻将，以及斗地主、德州扑克、桥牌与纸牌接龙。',mahjongSub:'🀄 __MAHJONG__ 大麻将',pokerSub:'🃏 扑克与牌类',
+    pdfCount:'__PDF__ 款工具 · 零上传',pdfTitle:'零上传 PDF 与文档工坊',pdfDesc:'PDF 合并拆分、本地签名盖章、证件防盗水印、简历工坊与复印台纸，文件绝不离开本机。',
     regionCount:'__REGIONS__ 个国家和地区 · __REGIONAL__ 款工具',regionTitle:'各国专用工具',regionDesc:'选择国家或地区，按当地规定估算工资、税费、租房费用和邮费。',
     picksHeading:'★ 作者精选推荐',picksSub:'精选 8 款代表作，点击即用',
     ctaTitle:`探索全部 ${TOTAL_COUNT} 款免费离线工具`,ctaDesc:'18 种语言 · 支持搜索、标签与设备筛选 · 单文件离线下载'
@@ -341,9 +341,9 @@ const EXTRA={
     typingCharts:'🖨️ 17言語表',typingTeachers:'🏫 教室向け',
     blinkTag:'Windows・ポータブル・RAW',
     colHeading:'4つのテーマ館',colSub:`webApps に収録・全 ${TOTAL_COUNT} のオフラインツール`,
-    boardCount:'33種・世界王者級AI 9種',boardTitle:'オフライン棋院・世界王者AI',boardDesc:'将棋・囲碁・チェス・シャンチー・五目並べ・リバーシを完全オフラインのWASMエンジンで。',
-    cardsCount:'45種・暗号化シャッフル',cardsTitle:'麻雀＆トランプ館',cardsDesc:'立直麻雀・台湾・香港・国標・四川麻雀と、大富豪・ポーカー・ブリッジ・ソリティア。',mahjongSub:'🀄 5種の麻雀',pokerSub:'🃏 トランプ',
-    pdfCount:'36種・完全ローカル',pdfTitle:'ローカルPDF＆書類工房',pdfDesc:'PDF結合分割、ローカル署名・印鑑、透かし保護、JIS履歴書作成。ファイルは外部送信しません。',
+    boardCount:'__BOARD__種・世界王者級AI __MASTERS__種',boardTitle:'オフライン棋院・世界王者AI',boardDesc:'将棋・囲碁・チェス・シャンチー・五目並べ・リバーシを完全オフラインのWASMエンジンで。',
+    cardsCount:'__CARDS__種・暗号化シャッフル',cardsTitle:'麻雀＆トランプ館',cardsDesc:'立直麻雀・台湾・香港・国標・四川麻雀と、大富豪・ポーカー・ブリッジ・ソリティア。',mahjongSub:'🀄 __MAHJONG__種の麻雀',pokerSub:'🃏 トランプ',
+    pdfCount:'__PDF__種・完全ローカル',pdfTitle:'ローカルPDF＆書類工房',pdfDesc:'PDF結合分割、ローカル署名・印鑑、透かし保護、JIS履歴書作成。ファイルは外部送信しません。',
     regionCount:'__REGIONS__ の国・地域 · __REGIONAL__ ツール',regionTitle:'国・地域別の生活ツール',regionDesc:'国や地域を選び、現地の制度に合わせて給与、税金、家賃、郵便料金を試算できます。',
     picksHeading:'★ 作者のおすすめ',picksSub:'まずは試したい定番 8 選',
     ctaTitle:`全 ${TOTAL_COUNT} の無料オフラインツールを見る`,ctaDesc:'18言語対応・タグ＆端末フィルタ・単一HTMLでオフライン保存可能'
@@ -353,9 +353,9 @@ const EXTRA={
     typingCharts:'🖨️ 17개 자판표',typingTeachers:'🏫 교실 안내',
     blinkTag:'Windows · 무설치 · RAW',
     colHeading:'4대 테마 컬렉션',colSub:`webApps 수록 · 총 ${TOTAL_COUNT} 오프라인 웹 도구`,
-    boardCount:'33종 · 그랜드마스터 AI 9종',boardTitle:'오프라인 기원 · 그랜드마스터 AI',boardDesc:'체스, 바둑, 오목, 오델로, 장기, 쇼기, 헥스, 백개먼 — WASM 신경망 엔진.',
-    cardsCount:'45종 · 암호화 공정 패',cardsTitle:'마작 & 포커 카드관',cardsDesc:'리치·대만·홍콩·국표·사천 마작과 텍사스 홀덤, 빅투, 브리지, 솔리테어.',mahjongSub:'🀄 5종 마작',pokerSub:'🃏 포커 & 카드',
-    pdfCount:'36종 · 업로드 없음',pdfTitle:'무업로드 PDF & 문서 도구',pdfDesc:'PDF 병합·분할, 로컬 서명·도장, 신분증 워터마크, 이력서 제작 — 파일이 기기를 떠나지 않습니다.',
+    boardCount:'__BOARD__종 · 그랜드마스터 AI __MASTERS__종',boardTitle:'오프라인 기원 · 그랜드마스터 AI',boardDesc:'체스, 바둑, 오목, 오델로, 장기, 쇼기, 헥스, 백개먼 — WASM 신경망 엔진.',
+    cardsCount:'__CARDS__종 · 암호화 공정 패',cardsTitle:'마작 & 포커 카드관',cardsDesc:'리치·대만·홍콩·국표·사천 마작과 텍사스 홀덤, 빅투, 브리지, 솔리테어.',mahjongSub:'🀄 __MAHJONG__종 마작',pokerSub:'🃏 포커 & 카드',
+    pdfCount:'__PDF__종 · 업로드 없음',pdfTitle:'무업로드 PDF & 문서 도구',pdfDesc:'PDF 병합·분할, 로컬 서명·도장, 신분증 워터마크, 이력서 제작 — 파일이 기기를 떠나지 않습니다.',
     regionCount:'__REGIONS__ 개 국가 및 지역 · __REGIONAL__ 종',regionTitle:'국가·지역별 생활 도구',regionDesc:'국가나 지역을 선택하고 현지 기준으로 급여, 세금, 임대료와 우편 요금을 계산하세요.',
     picksHeading:'★ 제작자 추천',picksSub:'가장 먼저 써볼 대표 앱 8선',
     ctaTitle:`전체 ${TOTAL_COUNT} 무료 오프라인 webApps 보기`,ctaDesc:'18개 언어 · 태그/기기 필터 · 단일 HTML 오프라인 다운로드'
@@ -365,9 +365,9 @@ const EXTRA={
     typingCharts:'🖨️ 17 Vorlagen',typingTeachers:'🏫 Unterricht',
     blinkTag:'Windows · Portabel · RAW',
     colHeading:'Kuratierte Themenwelten',colSub:`Teil von webApps · ${TOTAL_COUNT} Offline-Browser-Tools`,
-    boardCount:'33 Spiele · 9 Großmeister-KIs',boardTitle:'Offline-Brettspiele & Schach',boardDesc:'Schach, Go, Xiangqi, Shogi, Othello, Gomoku, Hex & Backgammon mit WASM-Großmeister-KI.',
-    cardsCount:'45 Spiele · Verschlüsselt',cardsTitle:'Mahjong- & Kartenspielhalle',cardsDesc:'5 Mahjong-Varianten sowie Poker, Bridge, Skat, Solitaire & mehr — komplett offline.',mahjongSub:'🀄 5× Mahjong',pokerSub:'🃏 Poker & Karten',
-    pdfCount:'36 Tools · Kein Upload',pdfTitle:'Offline-PDF & Dokumente',pdfDesc:'PDFs verbinden, teilen, lokal signieren, Wasserzeichen & Lebensläufe — alles bleibt auf dem Gerät.',
+    boardCount:'__BOARD__ Spiele · __MASTERS__ Großmeister-KIs',boardTitle:'Offline-Brettspiele & Schach',boardDesc:'Schach, Go, Xiangqi, Shogi, Othello, Gomoku, Hex & Backgammon mit WASM-Großmeister-KI.',
+    cardsCount:'__CARDS__ Spiele · Verschlüsselt',cardsTitle:'Mahjong- & Kartenspielhalle',cardsDesc:'__MAHJONG__ Mahjong-Varianten sowie Poker, Bridge, Skat, Solitaire & mehr — komplett offline.',mahjongSub:'🀄 __MAHJONG__× Mahjong',pokerSub:'🃏 Poker & Karten',
+    pdfCount:'__PDF__ Tools · Kein Upload',pdfTitle:'Offline-PDF & Dokumente',pdfDesc:'PDFs verbinden, teilen, lokal signieren, Wasserzeichen & Lebensläufe — alles bleibt auf dem Gerät.',
     regionCount:'__REGIONS__ Länder und Regionen · __REGIONAL__ Tools',regionTitle:'Rechner nach Region',regionDesc:'Land oder Region wählen und Steuern, Miete, Gehalt und Porto nach lokalen Regeln berechnen.',
     picksHeading:'★ Empfehlungen von TaiOne',picksSub:'8 beliebte Werkzeuge zum Einstieg',
     ctaTitle:`Alle ${TOTAL_COUNT} kostenlosen Offline-webApps entdecken`,ctaDesc:'18 Sprachen · Suche, Tags & Gerätefilter · als Offline-HTML speicherbar'
@@ -377,9 +377,9 @@ const EXTRA={
     typingCharts:'🖨️ 17 schémas',typingTeachers:'🏫 Enseignants',
     blinkTag:'Windows · Portable · RAW',
     colHeading:'Collections thématiques',colSub:`Inclus dans webApps · ${TOTAL_COUNT} outils hors ligne`,
-    boardCount:'33 jeux · 9 IA Grand Maître',boardTitle:'Jeux de plateau & Échecs',boardDesc:'Échecs, Go, Xiangqi, Shogi, Othello, Gomoku, Hex et Backgammon avec moteurs WASM.',
-    cardsCount:'45 jeux · Chiffrement SRA',cardsTitle:'Salle de Mahjong & Poker',cardsDesc:'5 variantes de Mahjong, Belote, Bridge, Poker Hold’em et Solitaire sans serveur.',mahjongSub:'🀄 5 Mahjong',pokerSub:'🃏 Poker & Cartes',
-    pdfCount:'36 outils · Zéro envoi',pdfTitle:'PDF & Documents hors ligne',pdfDesc:'Fusionner, découper, signer localement, filigranes et CV — vos fichiers restent sur votre appareil.',
+    boardCount:'__BOARD__ jeux · __MASTERS__ IA Grand Maître',boardTitle:'Jeux de plateau & Échecs',boardDesc:'Échecs, Go, Xiangqi, Shogi, Othello, Gomoku, Hex et Backgammon avec moteurs WASM.',
+    cardsCount:'__CARDS__ jeux · Chiffrement SRA',cardsTitle:'Salle de Mahjong & Poker',cardsDesc:'__MAHJONG__ variantes de Mahjong, Belote, Bridge, Poker Hold’em et Solitaire sans serveur.',mahjongSub:'🀄 __MAHJONG__ Mahjong',pokerSub:'🃏 Poker & Cartes',
+    pdfCount:'__PDF__ outils · Zéro envoi',pdfTitle:'PDF & Documents hors ligne',pdfDesc:'Fusionner, découper, signer localement, filigranes et CV — vos fichiers restent sur votre appareil.',
     regionCount:'__REGIONS__ pays et territoires · __REGIONAL__ outils',regionTitle:'Outils par région',regionDesc:'Choisissez un pays ou une région pour estimer les impôts, le loyer, le salaire et les frais de port.',
     picksHeading:'★ Sélection de TaiOne',picksSub:'8 indispensables à essayer en premier',
     ctaTitle:`Explorer les ${TOTAL_COUNT} webApps gratuits hors ligne`,ctaDesc:'18 langues · Recherche, filtres par tag et appareil · téléchargeable hors ligne'
