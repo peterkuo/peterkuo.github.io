@@ -273,7 +273,7 @@ dialog a{display:block;padding:10px 0}
 
 <script>
 'use strict';
-const APP_VERSION='v011';
+const APP_VERSION='v012';
 const TOTAL_COUNT='__TOTAL__';
 document.getElementById('version').textContent=APP_VERSION;
 document.getElementById('dialogVer').textContent='TaiOne · Taiwan · '+APP_VERSION;
@@ -295,7 +295,7 @@ const EXTRA={
   },
   'zh-TW':{
     typingDesc:'用電腦和實體鍵盤，跟著手指提示練注音鍵位，不必切換輸入法。核心練習可離線使用。',
-    typingCharts:'🖨️ 指法海報',typingTeachers:'教學指南',
+    typingCharts:'🖨️ 指法海報',typingTeachers:'40 分鐘教案與教材包',
     blinkTag:'Windows・免安裝・RAW 挑片',
     colHeading:'四大主題專館',colSub:`收錄於 webApps・共 ${TOTAL_COUNT}+ 款離線網頁工具`,
     boardCount:'33 款棋類・9 款大師 AI',boardTitle:'離線棋院 · 人類天花板 AI',boardDesc:'象棋、西洋棋、19/9 路圍棋、將棋、五子棋、黑白棋、六貫棋、雙陸棋，特級大師 WASM 引擎。',
@@ -396,7 +396,7 @@ function show(choice){
   const studio='https://peterkuo.github.io/typing-studio/';
   get('zhuyinPractice').hidden=!isZh;
   get('typing').href=isZh?get('zhuyinPractice').href:studio+'?lang='+lang;
-  get('typingTeachersLink').href=studio+(isZh?'guide/':'teachers/');
+  get('typingTeachersLink').href=studio+(isZh?'teachers/zh-tw/':'teachers/');
   get('board').href='https://peterkuo.github.io/webApps/about/'+(isZh?'zh-tw/':'')+'board-games/';
   get('cardsLink').href='https://peterkuo.github.io/webApps/?lang='+lang+'&tag=cards';
   get('mahjongSub').href='https://peterkuo.github.io/webApps/?lang='+lang+'&tag=mahjong';

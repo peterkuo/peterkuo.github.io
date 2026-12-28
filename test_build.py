@@ -35,7 +35,8 @@ class Checks(unittest.TestCase):
         html = (BASE/'home.html').read_text(encoding='utf-8')
         self.assertIn(ROOT+'typing-studio/?lang=zh-TW&amp;kb=zhuyin', html)
         self.assertIn("get('zhuyinPractice').hidden=!isZh", html)
-        self.assertIn("isZh?'guide/':'teachers/'", html)
+        self.assertIn("isZh?'teachers/zh-tw/':'teachers/'", html)
+        self.assertIn("typingTeachers:'40 分鐘教案與教材包'", html)
         for line in html.splitlines():
             if 'typingDesc' in line:
                 self.assertNotIn('100%', line)

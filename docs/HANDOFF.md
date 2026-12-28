@@ -1,5 +1,10 @@
 # 根站交接
 
+## v012 繁中教師入口
+
+- 已完成 v011 待辦。「40 分鐘教案與教材包」直達 `/typing-studio/teachers/zh-tw/`，其餘語系維持 `/typing-studio/teachers/`。
+- Chrome 模擬 390、768、1280 CSS px 切換繁中、英文、日文，確認連結隨語系切換。從繁中入口點進教案，教師包 HTML、離線練習檔、注音指法圖 SVG 皆回應 HTTP 200。
+
 ## v011 多語盲打
 
 - 繁中推薦卡與注音按鈕直達 `/typing-studio/?lang=zh-TW&kb=zhuyin`，其他語系保留原語言入口。繁中教師專頁尚未上線，先連教學指南。確認 `/typing-studio/teachers/zh-tw/` 內容可用後再調整入口與測試。
