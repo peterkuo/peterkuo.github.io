@@ -245,7 +245,11 @@ def render(sites, locale_src):
             escape(ROOT + slug + '/'), escape(slug), ico, escape(title))
         for (slug, ico), title in zip(PICKS, labels['en'][11]))
     template = (BASE/'home.html').read_text('utf-8')
-    html = template.replace('<!--PICKS-->', picks_html).replace('__TOTAL__', str(len(links)))
+    regions = re.findall(r'<a class="entry [a-z]+"[^>]*\bdata-region="([A-Z]{2})"', by_name['webApps'].home)
+    html = (template.replace('<!--PICKS-->', picks_html)
+            .replace('__TOTAL__', str(len(entries)))
+            .replace('__REGIONS__', str(len(set(regions))))
+            .replace('__REGIONAL__', str(len(regions))))
     html = html.replace('__TEXT__', json.dumps(labels,ensure_ascii=False).replace('<',r'\u003c'))
     maps = {link: urls for s in sites for link,urls in s.maps.items()}
     other = {ROOT} | {s.url for s in sites if s.fallback}

@@ -31,6 +31,15 @@ def links(doc):
 
 
 class Checks(unittest.TestCase):
+    def test_regional_counts(self):
+        data = fixture()
+        html = build(data.get)['index.html']
+        self.assertIn('1 個國家與地區 · 1 款工具', html)
+        data[ROOT+'webApps/'] = data[ROOT+'webApps/'].replace('typing-test-zh/">', 'typing-test-zh/" data-region="TW">')
+        html = build(data.get)['index.html']
+        self.assertIn('1 個國家與地區 · 2 款工具', html)
+        self.assertNotIn('__REGION', html)
+
     def test_typing_flagship(self):
         html = (BASE/'home.html').read_text(encoding='utf-8')
         self.assertIn(ROOT+'typing-studio/?lang=zh-TW&amp;kb=zhuyin', html)
