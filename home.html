@@ -56,6 +56,9 @@ button{min-width:40px;font-weight:700}
 .card-sublinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;position:relative;z-index:2}
 .card-sub{display:inline-flex;align-items:center;gap:4px;font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.74);border:1px solid rgba(29,52,47,.16);transition:background .12s,border-color .12s}
 .card-sub:hover{background:#fff;border-color:currentColor}
+#zhuyinPractice[hidden]{display:none}
+#zhuyinPractice{background:#56381e;color:white}
+.typing .card-sub{min-height:40px}
 
 /* Section headings */
 .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:28px 0 12px}
@@ -169,9 +172,10 @@ dialog a{display:block;padding:10px 0}
       <div>
         <a class="card-link" id="typing" href="https://peterkuo.github.io/typing-studio/">
           <strong id="typingTitle">Typing Studio</strong>
-          <span class="desc" id="typingDesc">17 world keyboards, floating hands, 100% offline.</span>
+          <span class="desc" id="typingDesc">Learn finger placement on a physical keyboard. Core typing practice works offline.</span>
         </a>
         <div class="card-sublinks">
+          <a class="card-sub" id="zhuyinPractice" href="https://peterkuo.github.io/typing-studio/?lang=zh-TW&amp;kb=zhuyin" hidden>練習注音鍵位</a>
           <a class="card-sub" id="typingChartsLink" href="https://peterkuo.github.io/typing-studio/charts/">🖨️ 17 Charts</a>
           <a class="card-sub" id="typingTeachersLink" href="https://peterkuo.github.io/typing-studio/teachers/">🏫 Teachers</a>
         </div>
@@ -269,7 +273,7 @@ dialog a{display:block;padding:10px 0}
 
 <script>
 'use strict';
-const APP_VERSION='v010';
+const APP_VERSION='v011';
 const TOTAL_COUNT='__TOTAL__';
 document.getElementById('version').textContent=APP_VERSION;
 document.getElementById('dialogVer').textContent='TaiOne · Taiwan · '+APP_VERSION;
@@ -278,7 +282,7 @@ const get=id=>document.getElementById(id);
 const picker=get('lang'), key='pagesHome.language';
 const EXTRA={
   en:{
-    typingDesc:'17 world keyboards, floating hands, 100% offline.',
+    typingDesc:'Learn finger placement on a physical keyboard. Core typing practice works offline.',
     typingCharts:'🖨️ 17 Charts',typingTeachers:'🏫 Teachers',
     blinkTag:'Windows · Portable · RAW',
     colHeading:'Curated Collections',colSub:`Part of webApps · ${TOTAL_COUNT}+ offline browser tools`,
@@ -290,8 +294,8 @@ const EXTRA={
     ctaTitle:`Explore all ${TOTAL_COUNT}+ free offline webApps`,ctaDesc:'18 languages · Search by task, filter by tag or device, downloadable single-file offline catalog'
   },
   'zh-TW':{
-    typingDesc:'17 國鍵盤、浮動雙手引導，100% 離線零廣告。',
-    typingCharts:'🖨️ 17 國指法海報',typingTeachers:'🏫 免費教室',
+    typingDesc:'用電腦和實體鍵盤，跟著手指提示練注音鍵位，不必切換輸入法。核心練習可離線使用。',
+    typingCharts:'🖨️ 指法海報',typingTeachers:'教學指南',
     blinkTag:'Windows・免安裝・RAW 挑片',
     colHeading:'四大主題專館',colSub:`收錄於 webApps・共 ${TOTAL_COUNT}+ 款離線網頁工具`,
     boardCount:'33 款棋類・9 款大師 AI',boardTitle:'離線棋院 · 人類天花板 AI',boardDesc:'象棋、西洋棋、19/9 路圍棋、將棋、五子棋、黑白棋、六貫棋、雙陸棋，特級大師 WASM 引擎。',
@@ -302,7 +306,7 @@ const EXTRA={
     ctaTitle:`探索全部 ${TOTAL_COUNT}+ 款免費離線工具`,ctaDesc:'支援 18 國語言・關鍵字與標籤篩選・單國切換・整包下載離線使用'
   },
   'zh-CN':{
-    typingDesc:'17 国键盘、浮动双手引导，100% 离线零广告。',
+    typingDesc:'使用实体键盘，跟着指法提示练习键位。核心打字练习可离线使用。',
     typingCharts:'🖨️ 17 国指法海报',typingTeachers:'🏫 免费教室',
     blinkTag:'Windows · 免安装 · RAW',
     colHeading:'四大主题专馆',colSub:`收录于 webApps · 共 ${TOTAL_COUNT}+ 款离线网页工具`,
@@ -314,7 +318,7 @@ const EXTRA={
     ctaTitle:`探索全部 ${TOTAL_COUNT}+ 款免费离线工具`,ctaDesc:'18 种语言 · 支持搜索、标签与设备筛选 · 单文件离线下载'
   },
   ja:{
-    typingDesc:'17言語キーボード・指ガイド・完全オフライン無料。',
+    typingDesc:'指のガイドを見ながら実物のキーボードで練習。基本練習はオフラインでも利用できます。',
     typingCharts:'🖨️ 17言語表',typingTeachers:'🏫 教室向け',
     blinkTag:'Windows・ポータブル・RAW',
     colHeading:'4つのテーマ館',colSub:`webApps に収録・全 ${TOTAL_COUNT}+ のオフラインツール`,
@@ -326,7 +330,7 @@ const EXTRA={
     ctaTitle:`全 ${TOTAL_COUNT}+ の無料オフラインツールを見る`,ctaDesc:'18言語対応・タグ＆端末フィルタ・単一HTMLでオフライン保存可能'
   },
   ko:{
-    typingDesc:'17개 키보드, 손가락 가이드, 100% 오프라인 무료.',
+    typingDesc:'손가락 안내를 보며 실제 키보드로 연습하세요. 기본 타자 연습은 오프라인에서도 가능합니다.',
     typingCharts:'🖨️ 17개 자판표',typingTeachers:'🏫 교실 안내',
     blinkTag:'Windows · 무설치 · RAW',
     colHeading:'4대 테마 컬렉션',colSub:`webApps 수록 · 총 ${TOTAL_COUNT}+ 오프라인 웹 도구`,
@@ -338,7 +342,7 @@ const EXTRA={
     ctaTitle:`전체 ${TOTAL_COUNT}+ 무료 오프라인 webApps 보기`,ctaDesc:'18개 언어 · 태그/기기 필터 · 단일 HTML 오프라인 다운로드'
   },
   de:{
-    typingDesc:'17 Tastaturen, Fingerführung, 100% offline & werbefrei.',
+    typingDesc:'Mit Fingerhinweisen an der Tastatur üben. Die Grundübungen funktionieren auch offline.',
     typingCharts:'🖨️ 17 Vorlagen',typingTeachers:'🏫 Unterricht',
     blinkTag:'Windows · Portabel · RAW',
     colHeading:'Kuratierte Themenwelten',colSub:`Teil von webApps · ${TOTAL_COUNT}+ Offline-Browser-Tools`,
@@ -350,7 +354,7 @@ const EXTRA={
     ctaTitle:`Alle ${TOTAL_COUNT}+ kostenlosen Offline-webApps entdecken`,ctaDesc:'18 Sprachen · Suche, Tags & Gerätefilter · als Offline-HTML speicherbar'
   },
   fr:{
-    typingDesc:'17 claviers, guide des doigts, 100% hors ligne sans pub.',
+    typingDesc:'Suivez les indications de doigté sur un clavier physique. Les exercices de base fonctionnent hors ligne.',
     typingCharts:'🖨️ 17 schémas',typingTeachers:'🏫 Enseignants',
     blinkTag:'Windows · Portable · RAW',
     colHeading:'Collections thématiques',colSub:`Inclus dans webApps · ${TOTAL_COUNT}+ outils hors ligne`,
@@ -389,7 +393,10 @@ function show(choice){
   }
   get('apps').href='https://peterkuo.github.io/webApps/?lang='+lang;
   get('blink').href='https://peterkuo.github.io/BlinkView/'+(isZh?'zh-TW/':'');
-  get('typing').href='https://peterkuo.github.io/typing-studio/?lang='+lang;
+  const studio='https://peterkuo.github.io/typing-studio/';
+  get('zhuyinPractice').hidden=!isZh;
+  get('typing').href=isZh?get('zhuyinPractice').href:studio+'?lang='+lang;
+  get('typingTeachersLink').href=studio+(isZh?'guide/':'teachers/');
   get('board').href='https://peterkuo.github.io/webApps/about/'+(isZh?'zh-tw/':'')+'board-games/';
   get('cardsLink').href='https://peterkuo.github.io/webApps/?lang='+lang+'&tag=cards';
   get('mahjongSub').href='https://peterkuo.github.io/webApps/?lang='+lang+'&tag=mahjong';

@@ -31,6 +31,16 @@ def links(doc):
 
 
 class Checks(unittest.TestCase):
+    def test_typing_flagship(self):
+        html = (BASE/'home.html').read_text(encoding='utf-8')
+        self.assertIn(ROOT+'typing-studio/?lang=zh-TW&amp;kb=zhuyin', html)
+        self.assertIn("get('zhuyinPractice').hidden=!isZh", html)
+        self.assertIn("isZh?'guide/':'teachers/'", html)
+        for line in html.splitlines():
+            if 'typingDesc' in line:
+                self.assertNotIn('100%', line)
+                self.assertNotIn('完全オフライン', line)
+
     def test_new_site_and_exclusions(self):
         files = build(fixture().get)
         self.assertEqual(set(files),{'index.html','sitemap-index.xml','sitemap.xml','robots.txt'})
