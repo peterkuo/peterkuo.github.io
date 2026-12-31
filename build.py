@@ -207,6 +207,8 @@ def parse_locales(locale_src):
 
 PICKS = (
     ('typing-studio', '⌨️'),
+    ('img-kb-fit', '🗜️'),
+    ('sync-check', '💘'),
     ('xiangqi-master', '♟️'),
     ('chess-master', '♚'),
     ('note-paper', '📝'),
