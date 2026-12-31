@@ -300,7 +300,7 @@ def render(sites, locale_src, counts):
     print('Supplementary URLs:', ', '.join(sorted(other)))
     return {'index.html':html, 'sitemap.xml':xml(other),
             'sitemap-index.xml':xml([ROOT+'sitemap.xml', *maps], True),
-            'robots.txt':'Sitemap: '+ROOT+'sitemap-index.xml\n'}
+            'robots.txt':'User-agent: *\nAllow: /\n\nSitemap: '+ROOT+'sitemap-index.xml\nSitemap: '+ROOT+'sitemap.xml\nSitemap: '+ROOT+'webApps/sitemap.xml\n'}
 
 
 def build(fetch=read, directory_sha=''):
