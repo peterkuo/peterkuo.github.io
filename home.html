@@ -80,7 +80,7 @@ button{min-width:40px;font-weight:700}
 .col-card strong{display:block;font-size:1.12rem;letter-spacing:-.02em;line-height:1.28;margin-bottom:4px}
 .col-card span.desc{display:block;font-size:.88rem;line-height:1.45;opacity:.88}
 
-/* Tier 3: Author's 8 Picks + Full Directory CTA */
+/* Tier 3: Author's Picks + Full Directory CTA */
 .picks-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .pick-card{display:flex;align-items:center;gap:9px;padding:11px 13px;border-radius:14px;background:#fff;border:1px solid #d5dfd7;font-weight:650;font-size:.92rem;min-height:50px;transition:border-color .14s,background .14s,transform .12s}
 .pick-card:hover{border-color:#136957;background:#eff6f2;transform:translateY(-1px)}
@@ -242,10 +242,10 @@ dialog a{display:block;padding:10px 0}
     </a>
   </section>
 
-  <!-- Tier 3: Author's 8 Picks + Explore All CTA -->
+  <!-- Tier 3: Author's Picks + Explore All CTA -->
   <div class="sec-head">
     <h2 id="picksHeading">★ TaiOne’s Picks</h2>
-    <small id="picksSub">8 everyday favorites to try first</small>
+    <small id="picksSub">__PICK_COUNT__ everyday favorites to try first</small>
   </div>
   <section class="picks-grid" aria-label="TaiOne's Picks">
     <!--PICKS-->
@@ -292,7 +292,7 @@ dialog a{display:block;padding:10px 0}
 
 <script>
 'use strict';
-const APP_VERSION='v014';
+const APP_VERSION='v015';
 const TOTAL_COUNT='__TOTAL__';
 document.getElementById('version').textContent=APP_VERSION;
 document.getElementById('dialogVer').textContent='TaiOne · Taiwan · '+APP_VERSION;
@@ -309,7 +309,7 @@ const EXTRA={
     cardsCount:'__CARDS__ games · SRA Encrypted',cardsTitle:'Mahjong & Poker Hall',cardsDesc:'Taiwan, Riichi, HK, MCR & Sichuan Mahjong plus Big Two, Hold’em, Bridge & Solitaire.',mahjongSub:'🀄 __MAHJONG__ Mahjong',pokerSub:'🃏 Poker & Cards',
     pdfCount:'__PDF__ tools · Zero Upload',pdfTitle:'Zero-Upload PDF & Docs',pdfDesc:'Merge, split, sign & stamp locally, watermark IDs, craft resumes & print sheets — files never leave your device.',
     regionCount:'__REGIONS__ countries and regions · __REGIONAL__ tools',regionTitle:'Local tools by region',regionDesc:'Choose a country or region to estimate taxes, rent, pay and postage using local rules.',
-    picksHeading:'★ TaiOne’s Picks',picksSub:'8 everyday favorites to try first',
+    picksHeading:'★ TaiOne’s Picks',picksSub:'__PICK_COUNT__ everyday favorites to try first',
     ctaTitle:`Explore all ${TOTAL_COUNT} free offline webApps`,ctaDesc:'18 languages · Search by task, filter by tag or device, downloadable single-file offline catalog'
   },
   'zh-TW':{
@@ -321,7 +321,7 @@ const EXTRA={
     cardsCount:'__CARDS__ 款牌類・防作弊加密',cardsTitle:'麻將與撲克牌館',cardsDesc:'台灣 16 張、日本立直、香港、國標、四川 __MAHJONG__ 大麻將，加上大老二、德州撲克、橋牌與接龍。',mahjongSub:'🀄 __MAHJONG__ 大麻將',pokerSub:'🃏 撲克與牌類',
     pdfCount:'__PDF__ 款工具・檔案不離機',pdfTitle:'零上傳 PDF 與文件工坊',pdfDesc:'PDF 合併拆分、本機簽名蓋紅章、證件防盜浮水印、履歷工坊與影印台紙，全程離線處理。',
     regionCount:'__REGIONS__ 個國家與地區 · __REGIONAL__ 款工具',regionTitle:'各國專用工具',regionDesc:'選擇國家或地區，依當地規定試算薪資、稅金、租屋費用與郵資。',
-    picksHeading:'★ 作者精選推薦',picksSub:'精挑 8 款代表作，一鍵立即體驗',
+    picksHeading:'★ 作者精選推薦',picksSub:'精挑 __PICK_COUNT__ 款代表作，一鍵立即體驗',
     ctaTitle:`探索全部 ${TOTAL_COUNT} 款免費離線工具`,ctaDesc:'支援 18 國語言・關鍵字與標籤篩選・單國切換・整包下載離線使用'
   },
   'zh-CN':{
@@ -333,7 +333,7 @@ const EXTRA={
     cardsCount:'__CARDS__ 款牌类 · 防作弊加密',cardsTitle:'麻将与扑克牌馆',cardsDesc:'台湾、日本立直、香港、国标、四川 __MAHJONG__ 大麻将，以及斗地主、德州扑克、桥牌与纸牌接龙。',mahjongSub:'🀄 __MAHJONG__ 大麻将',pokerSub:'🃏 扑克与牌类',
     pdfCount:'__PDF__ 款工具 · 零上传',pdfTitle:'零上传 PDF 与文档工坊',pdfDesc:'PDF 合并拆分、本地签名盖章、证件防盗水印、简历工坊与复印台纸，文件绝不离开本机。',
     regionCount:'__REGIONS__ 个国家和地区 · __REGIONAL__ 款工具',regionTitle:'各国专用工具',regionDesc:'选择国家或地区，按当地规定估算工资、税费、租房费用和邮费。',
-    picksHeading:'★ 作者精选推荐',picksSub:'精选 8 款代表作，点击即用',
+    picksHeading:'★ 作者精选推荐',picksSub:'精选 __PICK_COUNT__ 款代表作，点击即用',
     ctaTitle:`探索全部 ${TOTAL_COUNT} 款免费离线工具`,ctaDesc:'18 种语言 · 支持搜索、标签与设备筛选 · 单文件离线下载'
   },
   ja:{
@@ -345,7 +345,7 @@ const EXTRA={
     cardsCount:'__CARDS__種・暗号化シャッフル',cardsTitle:'麻雀＆トランプ館',cardsDesc:'立直麻雀・台湾・香港・国標・四川麻雀と、大富豪・ポーカー・ブリッジ・ソリティア。',mahjongSub:'🀄 __MAHJONG__種の麻雀',pokerSub:'🃏 トランプ',
     pdfCount:'__PDF__種・完全ローカル',pdfTitle:'ローカルPDF＆書類工房',pdfDesc:'PDF結合分割、ローカル署名・印鑑、透かし保護、JIS履歴書作成。ファイルは外部送信しません。',
     regionCount:'__REGIONS__ の国・地域 · __REGIONAL__ ツール',regionTitle:'国・地域別の生活ツール',regionDesc:'国や地域を選び、現地の制度に合わせて給与、税金、家賃、郵便料金を試算できます。',
-    picksHeading:'★ 作者のおすすめ',picksSub:'まずは試したい定番 8 選',
+    picksHeading:'★ 作者のおすすめ',picksSub:'まずは試したい定番 __PICK_COUNT__ 選',
     ctaTitle:`全 ${TOTAL_COUNT} の無料オフラインツールを見る`,ctaDesc:'18言語対応・タグ＆端末フィルタ・単一HTMLでオフライン保存可能'
   },
   ko:{
@@ -357,7 +357,7 @@ const EXTRA={
     cardsCount:'__CARDS__종 · 암호화 공정 패',cardsTitle:'마작 & 포커 카드관',cardsDesc:'리치·대만·홍콩·국표·사천 마작과 텍사스 홀덤, 빅투, 브리지, 솔리테어.',mahjongSub:'🀄 __MAHJONG__종 마작',pokerSub:'🃏 포커 & 카드',
     pdfCount:'__PDF__종 · 업로드 없음',pdfTitle:'무업로드 PDF & 문서 도구',pdfDesc:'PDF 병합·분할, 로컬 서명·도장, 신분증 워터마크, 이력서 제작 — 파일이 기기를 떠나지 않습니다.',
     regionCount:'__REGIONS__ 개 국가 및 지역 · __REGIONAL__ 종',regionTitle:'국가·지역별 생활 도구',regionDesc:'국가나 지역을 선택하고 현지 기준으로 급여, 세금, 임대료와 우편 요금을 계산하세요.',
-    picksHeading:'★ 제작자 추천',picksSub:'가장 먼저 써볼 대표 앱 8선',
+    picksHeading:'★ 제작자 추천',picksSub:'가장 먼저 써볼 대표 앱 __PICK_COUNT__선',
     ctaTitle:`전체 ${TOTAL_COUNT} 무료 오프라인 webApps 보기`,ctaDesc:'18개 언어 · 태그/기기 필터 · 단일 HTML 오프라인 다운로드'
   },
   de:{
@@ -369,7 +369,7 @@ const EXTRA={
     cardsCount:'__CARDS__ Spiele · Verschlüsselt',cardsTitle:'Mahjong- & Kartenspielhalle',cardsDesc:'__MAHJONG__ Mahjong-Varianten sowie Poker, Bridge, Skat, Solitaire & mehr — komplett offline.',mahjongSub:'🀄 __MAHJONG__× Mahjong',pokerSub:'🃏 Poker & Karten',
     pdfCount:'__PDF__ Tools · Kein Upload',pdfTitle:'Offline-PDF & Dokumente',pdfDesc:'PDFs verbinden, teilen, lokal signieren, Wasserzeichen & Lebensläufe — alles bleibt auf dem Gerät.',
     regionCount:'__REGIONS__ Länder und Regionen · __REGIONAL__ Tools',regionTitle:'Rechner nach Region',regionDesc:'Land oder Region wählen und Steuern, Miete, Gehalt und Porto nach lokalen Regeln berechnen.',
-    picksHeading:'★ Empfehlungen von TaiOne',picksSub:'8 beliebte Werkzeuge zum Einstieg',
+    picksHeading:'★ Empfehlungen von TaiOne',picksSub:'__PICK_COUNT__ beliebte Werkzeuge zum Einstieg',
     ctaTitle:`Alle ${TOTAL_COUNT} kostenlosen Offline-webApps entdecken`,ctaDesc:'18 Sprachen · Suche, Tags & Gerätefilter · als Offline-HTML speicherbar'
   },
   fr:{
@@ -381,7 +381,7 @@ const EXTRA={
     cardsCount:'__CARDS__ jeux · Chiffrement SRA',cardsTitle:'Salle de Mahjong & Poker',cardsDesc:'__MAHJONG__ variantes de Mahjong, Belote, Bridge, Poker Hold’em et Solitaire sans serveur.',mahjongSub:'🀄 __MAHJONG__ Mahjong',pokerSub:'🃏 Poker & Cartes',
     pdfCount:'__PDF__ outils · Zéro envoi',pdfTitle:'PDF & Documents hors ligne',pdfDesc:'Fusionner, découper, signer localement, filigranes et CV — vos fichiers restent sur votre appareil.',
     regionCount:'__REGIONS__ pays et territoires · __REGIONAL__ outils',regionTitle:'Outils par région',regionDesc:'Choisissez un pays ou une région pour estimer les impôts, le loyer, le salaire et les frais de port.',
-    picksHeading:'★ Sélection de TaiOne',picksSub:'8 indispensables à essayer en premier',
+    picksHeading:'★ Sélection de TaiOne',picksSub:'__PICK_COUNT__ indispensables à essayer en premier',
     ctaTitle:`Explorer les ${TOTAL_COUNT} webApps gratuits hors ligne`,ctaDesc:'18 langues · Recherche, filtres par tag et appareil · téléchargeable hors ligne'
   }
 };

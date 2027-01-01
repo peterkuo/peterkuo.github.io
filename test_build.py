@@ -1,5 +1,6 @@
 import json
 import unittest
+from unittest.mock import patch
 import xml.etree.ElementTree as ET
 from build import API, BASE, ROOT, NS, DIRECTORY_COMMIT, build, compare_live, discover, inspect_site, read_map, xml
 
@@ -42,6 +43,19 @@ def links(doc):
 
 
 class Checks(unittest.TestCase):
+    def test_pick_count_follows_the_curated_list(self):
+        for size in (2, 11):
+            picks = tuple(('example-' + str(i), '*') for i in range(size))
+            with patch('build.PICKS', picks):
+                html = build(fixture().get)['index.html']
+            self.assertEqual(html.count('class="pick-card"'), size)
+            self.assertIn(f'<small id="picksSub">{size} everyday favorites', html)
+            self.assertIn(f'精挑 {size} 款代表作', html)
+            self.assertNotIn('__PICK_COUNT__', html)
+            for line in html.splitlines():
+                if "picksSub:'" in line:
+                    self.assertIn(str(size), line.split("picksSub:'")[1].split("'")[0])
+
     def test_category_refresh(self):
         data = fixture()
         key = ROOT+'webApps/app.js'

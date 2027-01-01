@@ -290,6 +290,7 @@ def render(sites, locale_src, counts):
     template = (BASE/'home.html').read_text('utf-8')
     regions = re.findall(r'<a class="entry [a-z]+"[^>]*\bdata-region="([A-Z]{2})"', by_name['webApps'].home)
     html = (template.replace('<!--PICKS-->', picks_html)
+            .replace('__PICK_COUNT__', str(len(PICKS)))
             .replace('__TOTAL__', str(len(entries)))
             .replace('__REGIONS__', str(len(set(regions))))
             .replace('__REGIONAL__', str(len(regions))))
