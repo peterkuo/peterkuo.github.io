@@ -209,3 +209,13 @@ class Checks(unittest.TestCase):
         self.assertIn('google-site-verification',html)
         self.assertIn('msvalidate.01',html)
         self.assertNotIn('__TEXT__',html)
+
+    def test_highest_prisoner_entry(self):
+        html=build(fixture().get)['index.html']
+        self.assertIn('最高囚徒',html)
+        self.assertIn('一部關於權力、國家與自由的長篇小說',html)
+        self.assertIn('沈維國頭一回看見自己出殯，看了十一分鐘，叫人倒回去一點。',html)
+        self.assertIn('七卷六十章，二十一萬五千字',html)
+        self.assertIn('開始閱讀',html)
+        self.assertIn('https://peterkuo.github.io/highest-prisoner/',html)
+        self.assertIn('https://peterkuo.github.io/highest-prisoner/assets/river.png',html)

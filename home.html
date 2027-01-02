@@ -125,6 +125,30 @@ dialog a{display:block;padding:10px 0}
   .card svg{display:none}
 }
 @media(min-width:1240px){body{padding-inline:48px}}
+/* Independent Fiction Section (visually separated from Tools & Software) */
+.fiction-divider{border:0;border-top:1px solid #d5dbd1;margin:34px 0 0}
+.sec-head.fiction-head{margin-top:22px}
+.novel-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,380px);gap:24px 30px;align-items:stretch;border-radius:22px;padding:clamp(22px,2.8vw,30px);background:#ede8dc;color:#26211c;border:1px solid rgba(44,36,27,.14);transition:box-shadow .15s,transform .12s}
+.novel-card:hover{box-shadow:inset 0 0 0 1.5px rgba(44,36,27,.32);transform:translateY(-1px)}
+.novel-copy{display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.novel-eyebrow{display:inline-block;width:fit-content;font-size:.78rem;font-weight:750;letter-spacing:.08em;color:#7a3b2e;background:rgba(255,255,255,.68);padding:3px 10px;border-radius:999px;margin-bottom:10px}
+.novel-title{margin:0;font-family:"Noto Serif TC","Songti TC","PMingLiU",Georgia,serif;font-size:clamp(1.6rem,2.9vw,2.05rem);font-weight:700;letter-spacing:.06em;line-height:1.25;color:#1f1a15}
+.novel-sub{margin:6px 0 0;font-size:.96rem;line-height:1.5;color:#574c41;font-weight:500}
+.novel-quote{margin:16px 0 0;padding:8px 0 8px 15px;border-inline-start:3px solid #9d3e2b;font-family:"Noto Serif TC","Songti TC","PMingLiU",Georgia,serif;font-size:clamp(1rem,1.5vw,1.1rem);line-height:1.75;color:#2e261f}
+.novel-foot{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;margin-top:20px;padding-top:14px;border-top:1px solid rgba(44,36,27,.12)}
+.novel-meta{font-size:.86rem;color:#625649;font-weight:600;letter-spacing:.02em}
+.novel-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 22px;border-radius:12px;background:#26211c;color:#faf7f0;font-size:.95rem;font-weight:700;letter-spacing:.04em;white-space:nowrap;transition:background .15s,transform .12s}
+.novel-btn:hover{background:#3d342b;transform:translateY(-1px)}
+.novel-btn:focus-visible{outline:3px solid #9d3e2b;outline-offset:3px}
+.novel-cover-wrap{display:block;border-radius:14px;overflow:hidden;border:1px solid rgba(44,36,27,.14);background:#e8dfc9;min-height:220px}
+.novel-cover{display:block;width:100%;height:100%;object-fit:cover;object-position:88% 46%}
+@media(max-width:780px){
+  .novel-card{grid-template-columns:minmax(0,1fr);gap:18px;padding:18px}
+  .novel-cover-wrap{order:-1;min-height:0;aspect-ratio:16/9}
+  .novel-cover{object-position:86% 42%}
+  .novel-foot{flex-direction:column;align-items:stretch;gap:10px;margin-top:16px}
+  .novel-btn{width:100%}
+}
 </style>
 </head>
 <body>
@@ -276,6 +300,33 @@ dialog a{display:block;padding:10px 0}
     </div>
     <span class="explore-arrow" aria-hidden="true">webApps →</span>
   </a>
+  <hr class="fiction-divider" aria-hidden="true">
+
+  <!-- Independent Fiction Entry: Highest Prisoner -->
+  <div class="sec-head fiction-head">
+    <h2 id="fictionHeading">獨立小說</h2>
+    <small id="fictionSub">與工具 App 分開的獨立長篇創作</small>
+  </div>
+  <section class="novel-section" aria-labelledby="novelTitle">
+    <article class="novel-card">
+      <div class="novel-copy">
+        <div>
+          <span class="novel-eyebrow" id="novelEyebrow">長篇小說</span>
+          <h3 class="novel-title" id="novelTitle">最高囚徒</h3>
+          <p class="novel-sub" id="novelSub">一部關於權力、國家與自由的長篇小說</p>
+          <blockquote class="novel-quote" id="novelQuote">「沈維國頭一回看見自己出殯，看了十一分鐘，叫人倒回去一點。」</blockquote>
+        </div>
+        <div class="novel-foot">
+          <span class="novel-meta" id="novelMeta">七卷六十章，二十一萬五千字</span>
+          <a class="novel-btn" id="novelCta" href="https://peterkuo.github.io/highest-prisoner/">開始閱讀 <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <a class="novel-cover-wrap" href="https://peterkuo.github.io/highest-prisoner/" aria-label="最高囚徒 封面">
+        <img class="novel-cover" src="https://peterkuo.github.io/highest-prisoner/assets/river.png" alt="《最高囚徒》封面插畫：紅日、江山與人物背影">
+      </a>
+    </article>
+  </section>
+
   <svg class="brand-print" viewBox="0 0 600 152" role="img" aria-label="AI 4A11" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <path id="print-a" fill-rule="evenodd" d="M0 94 31 0H65L96 94H69L64 76H32L27 94ZM38 55H58L48 20Z"/>
@@ -310,7 +361,7 @@ dialog a{display:block;padding:10px 0}
 
 <script>
 'use strict';
-const APP_VERSION='v016';
+const APP_VERSION='v017';
 const TOTAL_COUNT='__TOTAL__';
 document.getElementById('version').textContent=APP_VERSION;
 document.getElementById('dialogVer').textContent='TaiOne · Taiwan · '+APP_VERSION;
@@ -434,6 +485,12 @@ function show(choice){
     const mapId=k==='typingCharts'?'typingChartsLink':k==='typingTeachers'?'typingTeachersLink':k;
     const node=get(mapId);
     if(node && ex[k]) node.textContent=ex[k];
+  }
+  const fh=get('fictionHeading'), fs=get('fictionSub');
+  if(fh && fs){
+    const isZ=lang==='zh-TW'||lang==='zh-CN';
+    fh.textContent=isZ?(lang==='zh-CN'?'独立小说':'獨立小說'):'Standalone Novel';
+    fs.textContent=isZ?(lang==='zh-CN'?'与工具 App 分开的独立长篇创作':'與工具 App 分開的獨立長篇創作'):'Original long-form fiction (Traditional Chinese), separate from tools';
   }
   get('apps').href='https://peterkuo.github.io/webApps/?lang='+lang;
   get('blink').href='https://peterkuo.github.io/BlinkView/'+(isZh?'zh-TW/':'');
