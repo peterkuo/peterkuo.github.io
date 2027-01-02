@@ -1,5 +1,9 @@
 # 根站交接
 
+## v016 iPhone 捷徑館獨立入口
+
+在首頁 Tier 1（`.flagships`）新增與 BlinkView、Typing Studio 並列的第三張獨立入口卡「iPhone 捷徑館」（`https://peterkuo.github.io/shortcuts/?lang=<lang>`），含 7 語在地化文案、iOS 圖示與 JSON-LD `hasPart` 標記；桌面三欄、行動版自動單欄收合，不更動 `build.py` 的 `FEATURED` 以免與 `webApps` 目錄收錄衝突。
+
 ## v014 分類數自動更新
 
 沿用首次收錄通知與每日 03:27 UTC 排程。建置讀取 webApps 的公開清單、app.js 分類與 directory-view.js 預設分類。棋類含妙手，特級大師只計 -master。麻將與紙牌取聯集。公開資料缺失時中止建置，保留上一版。若清單調整 computeTags 或資料格式，需同步核對 build.py 的 category_counts。

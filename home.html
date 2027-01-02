@@ -21,7 +21,7 @@
 <link rel="sitemap" type="application/xml" href="https://peterkuo.github.io/sitemap-index.xml">
 <title>Tools &amp; software · AI for All — by TaiOne</title>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"CollectionPage","name":"TaiOne — Free Offline Software & Browser Tools","url":"https://peterkuo.github.io/","description":"Zero-ad, offline-first open-source browser tools and Windows software by TaiOne.","creator":{"@type":"Person","name":"TaiOne","url":"https://peterkuo.github.io/"},"hasPart":[{"@type":"SoftwareApplication","name":"BlinkView","url":"https://peterkuo.github.io/BlinkView/","applicationCategory":"MultimediaApplication","operatingSystem":"Windows","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"WebApplication","name":"Typing Studio","url":"https://peterkuo.github.io/typing-studio/","applicationCategory":"EducationalApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"CollectionPage","name":"TaiOne Offline Board & Chess Hall","url":"https://peterkuo.github.io/webApps/about/board-games/"},{"@type":"CollectionPage","name":"TaiOne Mahjong & Poker Hall","url":"https://peterkuo.github.io/webApps/?tag=cards"},{"@type":"CollectionPage","name":"TaiOne Zero-Upload PDF & Document Suite","url":"https://peterkuo.github.io/webApps/about/pdf-tools/"},{"@type":"CollectionPage","name":"TaiOne Regional Calculators & Tools","url":"https://peterkuo.github.io/webApps/?tag=regional"},{"@type":"WebApplication","name":"webApps","url":"https://peterkuo.github.io/webApps/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}
+{"@context":"https://schema.org","@type":"CollectionPage","name":"TaiOne — Free Offline Software & Browser Tools","url":"https://peterkuo.github.io/","description":"Zero-ad, offline-first open-source browser tools and Windows software by TaiOne.","creator":{"@type":"Person","name":"TaiOne","url":"https://peterkuo.github.io/"},"hasPart":[{"@type":"SoftwareApplication","name":"BlinkView","url":"https://peterkuo.github.io/BlinkView/","applicationCategory":"MultimediaApplication","operatingSystem":"Windows","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"WebApplication","name":"Typing Studio","url":"https://peterkuo.github.io/typing-studio/","applicationCategory":"EducationalApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"WebApplication","name":"iPhone Shortcuts","url":"https://peterkuo.github.io/shortcuts/","applicationCategory":"UtilitiesApplication","operatingSystem":"iOS","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"CollectionPage","name":"TaiOne Offline Board & Chess Hall","url":"https://peterkuo.github.io/webApps/about/board-games/"},{"@type":"CollectionPage","name":"TaiOne Mahjong & Poker Hall","url":"https://peterkuo.github.io/webApps/?tag=cards"},{"@type":"CollectionPage","name":"TaiOne Zero-Upload PDF & Document Suite","url":"https://peterkuo.github.io/webApps/about/pdf-tools/"},{"@type":"CollectionPage","name":"TaiOne Regional Calculators & Tools","url":"https://peterkuo.github.io/webApps/?tag=regional"},{"@type":"WebApplication","name":"webApps","url":"https://peterkuo.github.io/webApps/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}
 </script>
 <style>
 *{box-sizing:border-box}
@@ -42,12 +42,13 @@ select,button{color:inherit;cursor:pointer;font:inherit;background:#fff;border:1
 select{max-width:160px}
 button{min-width:40px;font-weight:700}
 
-/* Tier 1: Two standalone flagship products */
-.flagships{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.card{display:flex;flex-direction:column;justify-content:space-between;gap:18px;position:relative;border-radius:22px;padding:clamp(20px,2.6vw,28px);min-height:208px;transition:box-shadow .15s,transform .12s}
+/* Tier 1: Three standalone flagship products */
+.flagships{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{display:flex;flex-direction:column;justify-content:space-between;gap:18px;position:relative;border-radius:22px;padding:clamp(20px,2.4vw,26px);min-height:208px;transition:box-shadow .15s,transform .12s}
 .card:hover{box-shadow:inset 0 0 0 2px currentColor;transform:translateY(-1px)}
 .card.blink{background:#e0e8f0;color:#233e54}
 .card.typing{background:#efe5d8;color:#56381e}
+.card.shortcuts{background:#dfece6;color:#1b483d}
 .card svg{width:92px;max-width:42%;height:52px}
 .arrow{position:absolute;inset-inline-end:22px;top:20px;font-size:1.5rem;line-height:1;opacity:.82}
 .card strong{display:block;font-size:clamp(1.35rem,2.3vw,1.7rem);letter-spacing:-.025em;line-height:1.2;margin-bottom:6px}
@@ -103,12 +104,13 @@ dialog a{display:block;padding:10px 0}
 
 @media(max-width:860px){
   .picks-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:680px){
-  .flagships,.collections{grid-template-columns:minmax(0,1fr);gap:11px}
+  .flagships{grid-template-columns:minmax(0,1fr);gap:11px}
   .card{flex-direction:row-reverse;align-items:center;min-height:118px;padding:16px 18px;gap:12px}
   .card svg{width:68px;height:42px;flex:none}
   .arrow{display:none}
+}
+@media(max-width:680px){
+  .collections{grid-template-columns:minmax(0,1fr);gap:11px}
   .col-card{min-height:auto;padding:16px 18px}
 }
 @media(max-width:540px){
@@ -183,6 +185,22 @@ dialog a{display:block;padding:10px 0}
       </div>
       <span class="arrow" aria-hidden="true">↗</span>
     </div>
+
+    <a class="card shortcuts" id="shortcutsLink" href="https://peterkuo.github.io/shortcuts/">
+      <svg viewBox="0 0 100 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="28" y="4" width="32" height="48" rx="6" fill="#f7fbf9"/>
+        <line x1="40" y1="9" x2="48" y2="9"/>
+        <rect x="34" y="15" width="20" height="12" rx="3" fill="#b7d8cb"/>
+        <rect x="34" y="31" width="20" height="12" rx="3" fill="#9bc7b8"/>
+        <path d="M68 18l10 10-10 10" stroke-width="2.4"/>
+      </svg>
+      <div>
+        <strong id="shortcutsTitle">iPhone Shortcuts</strong>
+        <span class="desc" id="shortcutsDesc">160 original offline-first iPhone shortcuts — Apple-signed, zero upload, open source.</span>
+        <span class="tag-pill" id="shortcutsTag">iOS · 160 Signed · Offline</span>
+      </div>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
   </section>
 
   <!-- Tier 2: Four Curated Collections -->
@@ -292,7 +310,7 @@ dialog a{display:block;padding:10px 0}
 
 <script>
 'use strict';
-const APP_VERSION='v015';
+const APP_VERSION='v016';
 const TOTAL_COUNT='__TOTAL__';
 document.getElementById('version').textContent=APP_VERSION;
 document.getElementById('dialogVer').textContent='TaiOne · Taiwan · '+APP_VERSION;
@@ -304,6 +322,7 @@ const EXTRA={
     typingDesc:'Learn finger placement on a physical keyboard. Core typing practice works offline.',
     typingCharts:'🖨️ 17 Charts',typingTeachers:'🏫 Teachers',
     blinkTag:'Windows · Portable · RAW',
+    shortcutsTitle:'iPhone Shortcuts',shortcutsDesc:'160 original offline-first iPhone shortcuts — Apple-signed, zero upload, open source.',shortcutsTag:'iOS · 160 Signed · Offline',
     colHeading:'Curated Collections',colSub:`Part of webApps · ${TOTAL_COUNT} offline browser tools`,
     boardCount:'__BOARD__ games · __MASTERS__ Master AI',boardTitle:'Offline Board & Chess Hall',boardDesc:'Xiangqi, Chess, Go, Shogi, Gomoku, Othello, Hex & Backgammon — grandmaster WASM engines.',
     cardsCount:'__CARDS__ games · SRA Encrypted',cardsTitle:'Mahjong & Poker Hall',cardsDesc:'Taiwan, Riichi, HK, MCR & Sichuan Mahjong plus Big Two, Hold’em, Bridge & Solitaire.',mahjongSub:'🀄 __MAHJONG__ Mahjong',pokerSub:'🃏 Poker & Cards',
@@ -316,6 +335,7 @@ const EXTRA={
     typingDesc:'用電腦和實體鍵盤，跟著手指提示練注音鍵位，不必切換輸入法。核心練習可離線使用。',
     typingCharts:'🖨️ 指法海報',typingTeachers:'40 分鐘教案與教材包',
     blinkTag:'Windows・免安裝・RAW 挑片',
+    shortcutsTitle:'iPhone 捷徑館',shortcutsDesc:'160 支原創離線 iPhone 捷徑，Apple 官方簽章、零上傳、不刪原檔、附完整安全報告。',shortcutsTag:'iOS・160 支官方簽章・零上傳',
     colHeading:'四大主題專館',colSub:`收錄於 webApps・共 ${TOTAL_COUNT} 款離線網頁工具`,
     boardCount:'__BOARD__ 款棋類・__MASTERS__ 款大師 AI',boardTitle:'離線棋院 · 人類天花板 AI',boardDesc:'象棋、西洋棋、19/9 路圍棋、將棋、五子棋、黑白棋、六貫棋、雙陸棋，特級大師 WASM 引擎。',
     cardsCount:'__CARDS__ 款牌類・防作弊加密',cardsTitle:'麻將與撲克牌館',cardsDesc:'台灣 16 張、日本立直、香港、國標、四川 __MAHJONG__ 大麻將，加上大老二、德州撲克、橋牌與接龍。',mahjongSub:'🀄 __MAHJONG__ 大麻將',pokerSub:'🃏 撲克與牌類',
@@ -328,6 +348,7 @@ const EXTRA={
     typingDesc:'使用实体键盘，跟着指法提示练习键位。核心打字练习可离线使用。',
     typingCharts:'🖨️ 17 国指法海报',typingTeachers:'🏫 免费教室',
     blinkTag:'Windows · 免安装 · RAW',
+    shortcutsTitle:'iPhone 捷径馆',shortcutsDesc:'160 支原创离线 iPhone 捷径，Apple 官方签名、零上传、不删原档、附安全透明报告。',shortcutsTag:'iOS · 160 支官方签名 · 零上传',
     colHeading:'四大主题专馆',colSub:`收录于 webApps · 共 ${TOTAL_COUNT} 款离线网页工具`,
     boardCount:'__BOARD__ 款棋类 · __MASTERS__ 款大师 AI',boardTitle:'离线棋院 · 人类天花板 AI',boardDesc:'象棋、国际象棋、19/9 路围棋、将棋、五子棋、黑白棋、六贯棋与双陆棋，特级大师 WASM 引擎。',
     cardsCount:'__CARDS__ 款牌类 · 防作弊加密',cardsTitle:'麻将与扑克牌馆',cardsDesc:'台湾、日本立直、香港、国标、四川 __MAHJONG__ 大麻将，以及斗地主、德州扑克、桥牌与纸牌接龙。',mahjongSub:'🀄 __MAHJONG__ 大麻将',pokerSub:'🃏 扑克与牌类',
@@ -340,6 +361,7 @@ const EXTRA={
     typingDesc:'指のガイドを見ながら実物のキーボードで練習。基本練習はオフラインでも利用できます。',
     typingCharts:'🖨️ 17言語表',typingTeachers:'🏫 教室向け',
     blinkTag:'Windows・ポータブル・RAW',
+    shortcutsTitle:'iPhone ショートカット館',shortcutsDesc:'160本のオリジナルオフラインショートカット。Apple公式署名済み・送信ゼロ・ソース公開。',shortcutsTag:'iOS・160本署名済み・オフライン',
     colHeading:'4つのテーマ館',colSub:`webApps に収録・全 ${TOTAL_COUNT} のオフラインツール`,
     boardCount:'__BOARD__種・世界王者級AI __MASTERS__種',boardTitle:'オフライン棋院・世界王者AI',boardDesc:'将棋・囲碁・チェス・シャンチー・五目並べ・リバーシを完全オフラインのWASMエンジンで。',
     cardsCount:'__CARDS__種・暗号化シャッフル',cardsTitle:'麻雀＆トランプ館',cardsDesc:'立直麻雀・台湾・香港・国標・四川麻雀と、大富豪・ポーカー・ブリッジ・ソリティア。',mahjongSub:'🀄 __MAHJONG__種の麻雀',pokerSub:'🃏 トランプ',
@@ -352,6 +374,7 @@ const EXTRA={
     typingDesc:'손가락 안내를 보며 실제 키보드로 연습하세요. 기본 타자 연습은 오프라인에서도 가능합니다.',
     typingCharts:'🖨️ 17개 자판표',typingTeachers:'🏫 교실 안내',
     blinkTag:'Windows · 무설치 · RAW',
+    shortcutsTitle:'iPhone 단축어 라이브러리',shortcutsDesc:'오프라인 전용 오리지널 단축어 160종 — Apple 공식 서명, 업로드 없음, 오픈 소스.',shortcutsTag:'iOS · 160종 서명 · 오프라인',
     colHeading:'4대 테마 컬렉션',colSub:`webApps 수록 · 총 ${TOTAL_COUNT} 오프라인 웹 도구`,
     boardCount:'__BOARD__종 · 그랜드마스터 AI __MASTERS__종',boardTitle:'오프라인 기원 · 그랜드마스터 AI',boardDesc:'체스, 바둑, 오목, 오델로, 장기, 쇼기, 헥스, 백개먼 — WASM 신경망 엔진.',
     cardsCount:'__CARDS__종 · 암호화 공정 패',cardsTitle:'마작 & 포커 카드관',cardsDesc:'리치·대만·홍콩·국표·사천 마작과 텍사스 홀덤, 빅투, 브리지, 솔리테어.',mahjongSub:'🀄 __MAHJONG__종 마작',pokerSub:'🃏 포커 & 카드',
@@ -364,6 +387,7 @@ const EXTRA={
     typingDesc:'Mit Fingerhinweisen an der Tastatur üben. Die Grundübungen funktionieren auch offline.',
     typingCharts:'🖨️ 17 Vorlagen',typingTeachers:'🏫 Unterricht',
     blinkTag:'Windows · Portabel · RAW',
+    shortcutsTitle:'iPhone-Kurzbefehle',shortcutsDesc:'160 eigene Offline-Kurzbefehle fürs iPhone — Apple-signiert, ohne Upload, Open Source.',shortcutsTag:'iOS · 160 signiert · Offline',
     colHeading:'Kuratierte Themenwelten',colSub:`Teil von webApps · ${TOTAL_COUNT} Offline-Browser-Tools`,
     boardCount:'__BOARD__ Spiele · __MASTERS__ Großmeister-KIs',boardTitle:'Offline-Brettspiele & Schach',boardDesc:'Schach, Go, Xiangqi, Shogi, Othello, Gomoku, Hex & Backgammon mit WASM-Großmeister-KI.',
     cardsCount:'__CARDS__ Spiele · Verschlüsselt',cardsTitle:'Mahjong- & Kartenspielhalle',cardsDesc:'__MAHJONG__ Mahjong-Varianten sowie Poker, Bridge, Skat, Solitaire & mehr — komplett offline.',mahjongSub:'🀄 __MAHJONG__× Mahjong',pokerSub:'🃏 Poker & Karten',
@@ -376,6 +400,7 @@ const EXTRA={
     typingDesc:'Suivez les indications de doigté sur un clavier physique. Les exercices de base fonctionnent hors ligne.',
     typingCharts:'🖨️ 17 schémas',typingTeachers:'🏫 Enseignants',
     blinkTag:'Windows · Portable · RAW',
+    shortcutsTitle:'Raccourcis iPhone',shortcutsDesc:'160 raccourcis iPhone originaux hors ligne — signés par Apple, zéro envoi, open source.',shortcutsTag:'iOS · 160 signés · Hors ligne',
     colHeading:'Collections thématiques',colSub:`Inclus dans webApps · ${TOTAL_COUNT} outils hors ligne`,
     boardCount:'__BOARD__ jeux · __MASTERS__ IA Grand Maître',boardTitle:'Jeux de plateau & Échecs',boardDesc:'Échecs, Go, Xiangqi, Shogi, Othello, Gomoku, Hex et Backgammon avec moteurs WASM.',
     cardsCount:'__CARDS__ jeux · Chiffrement SRA',cardsTitle:'Salle de Mahjong & Poker',cardsDesc:'__MAHJONG__ variantes de Mahjong, Belote, Bridge, Poker Hold’em et Solitaire sans serveur.',mahjongSub:'🀄 __MAHJONG__ Mahjong',pokerSub:'🃏 Poker & Cartes',
@@ -405,13 +430,14 @@ function show(choice){
   for(const [id,n] of Object.entries({save:4,title:6,photos:8,note:10}))get(id).textContent=row[n];
   if(row[12]) get('subline').textContent=row[12];
   if(row[13]) get('typingTitle').textContent=row[13];
-  for(const k of ['typingDesc','typingCharts','typingTeachers','blinkTag','colHeading','colSub','boardCount','boardTitle','boardDesc','cardsCount','cardsTitle','cardsDesc','mahjongSub','pokerSub','pdfCount','pdfTitle','pdfDesc','regionCount','regionTitle','regionDesc','picksHeading','picksSub','ctaTitle','ctaDesc']){
+  for(const k of ['typingDesc','typingCharts','typingTeachers','blinkTag','shortcutsTitle','shortcutsDesc','shortcutsTag','colHeading','colSub','boardCount','boardTitle','boardDesc','cardsCount','cardsTitle','cardsDesc','mahjongSub','pokerSub','pdfCount','pdfTitle','pdfDesc','regionCount','regionTitle','regionDesc','picksHeading','picksSub','ctaTitle','ctaDesc']){
     const mapId=k==='typingCharts'?'typingChartsLink':k==='typingTeachers'?'typingTeachersLink':k;
     const node=get(mapId);
     if(node && ex[k]) node.textContent=ex[k];
   }
   get('apps').href='https://peterkuo.github.io/webApps/?lang='+lang;
   get('blink').href='https://peterkuo.github.io/BlinkView/'+(isZh?'zh-TW/':'');
+  get('shortcutsLink').href='https://peterkuo.github.io/shortcuts/?lang='+lang;
   const studio='https://peterkuo.github.io/typing-studio/';
   get('zhuyinPractice').hidden=!isZh;
   get('typing').href=isZh?get('zhuyinPractice').href:studio+'?lang='+lang;

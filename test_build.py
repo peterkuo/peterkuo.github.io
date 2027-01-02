@@ -84,6 +84,12 @@ class Checks(unittest.TestCase):
         self.assertIn('1 個國家與地區 · 2 款工具', html)
         self.assertNotIn('__REGION', html)
 
+    def test_shortcuts_flagship(self):
+        html = (BASE/'home.html').read_text(encoding='utf-8')
+        self.assertIn('id="shortcutsLink" href="' + ROOT + 'shortcuts/"', html)
+        self.assertIn("get('shortcutsLink').href='" + ROOT + "shortcuts/?lang='+lang", html)
+        self.assertIn("shortcutsTitle:'iPhone 捷徑館'", html)
+
     def test_typing_flagship(self):
         html = (BASE/'home.html').read_text(encoding='utf-8')
         self.assertIn(ROOT+'typing-studio/?lang=zh-TW&amp;kb=zhuyin', html)
